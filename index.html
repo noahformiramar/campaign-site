@@ -39,17 +39,11 @@ a{color:inherit}
 <body>
 <style>
 #intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1f6fae 0%,#03507d 45%,#022f4c 100%);transition:opacity .5s ease,visibility .5s;cursor:pointer}
-#intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:repeating-linear-gradient(-4deg,transparent 0 22px,rgba(255,255,255,.06) 22px 44px,transparent 44px 66px,rgba(200,40,60,.1) 66px 88px);-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);animation:iFade .8s ease-out both}
-#intro .in{display:grid;justify-items:center;gap:18px;position:relative;z-index:1}
-#intro img{width:min(72vw,520px);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.35));animation:iLogo .7s cubic-bezier(.2,.7,.2,1) both}
-#intro .line{height:2px;width:min(60vw,420px);background:linear-gradient(90deg,transparent,#fff,transparent);transform:scaleX(0);animation:iLine .5s .3s ease-out forwards}
-#intro .st{color:#fff;letter-spacing:.5em;font-size:16px;opacity:0;animation:iFade .4s .5s ease-out forwards}
+#intro img{display:block;width:min(72vw,520px);height:auto;opacity:0;animation:iLogo .7s ease-out forwards}
 #intro.out{opacity:0;visibility:hidden}
-@keyframes iLogo{from{opacity:0;transform:translateY(14px) scale(.94);filter:blur(8px) drop-shadow(0 6px 24px rgba(0,0,0,.35))}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 6px 24px rgba(0,0,0,.35))}}
-@keyframes iLine{to{transform:scaleX(1)}}
-@keyframes iFade{from{opacity:0}to{opacity:1}}
+@keyframes iLogo{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 </style>
-<div id="intro" aria-hidden="true"><div class="in"><img src="logo.png" alt=""><div class="line"></div><div class="st">★ ★ ★</div></div></div>
+<div id="intro" aria-hidden="true"><img src="logo.png" alt=""></div>
 <script>
 {const el=document.getElementById('intro');let seen=false;
  try{seen=sessionStorage.getItem('introSeen')==='1';sessionStorage.setItem('introSeen','1')}catch(e){}
