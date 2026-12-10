@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noah Witherspoon for Miramar City Commission</title>
+<meta name="claude:search" content="Campaign website for Noah Witherspoon, candidate for Miramar City Commission in the March 9, 2027 election. Visitors read his promises, explore an interactive Map of Possibilities of Miramar that zooms into each area's local issue, browse his media and a photo gallery, check voting deadlines and sign up to volunteer. Styled like a 2008 presidential campaign website with a glossy blue header, white nav bar, red action buttons and rounded panels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hopeful '08-campaign earnest, short sentences, phone-first and uncluttered
+   IDEA: the 2008 campaign website: glossy blue masthead, white nav bar, red action buttons, rounded glass panels
+   PICTURE: the Map of Possibilities, Miramar's real long thin shape between Pembroke Rd and the county line
+   COLOUR and TYPE: Noah's brand blues, white, flag red; Red Hat Display for UI, Georgia for quotes and headlines
+   LAYOUT: one clean column on phones; home, media and gallery as separate tabs; widens to two columns on desktop */
+:root{color-scheme:light dark;--navy:#03507d;--deep:#022f4c;--sky:#4a8ec4;--red:#c8283c;--bg:light-dark(#e9eff5,#061624);--card:light-dark(#fff,#0c2336);--ink:light-dark(#10283c,#e8f0f8);--mute:light-dark(#53687a,#9fb3c5);--line:light-dark(#d5e0ea,#1d3a52);--hl:light-dark(#03507d,#8cc0ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Display",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h2{font:400 clamp(26px,5vw,36px)/1.1 Georgia,"Times New Roman",serif}
+p{margin:0 0 .9em}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(3,40,70,.08)}
+.pad{padding:clamp(18px,3vw,28px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:6px;font:700 15px "Red Hat Display",sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;border:0;cursor:pointer;color:#fff}
+.btn.red{background:linear-gradient(#e0475a,#b31f32 55%,#a01a2c);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(120,10,25,.3)}
+.btn.blue{background:linear-gradient(#2f7fc0,#0b5a92 55%,#064a7a);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.btn.ghost{background:linear-gradient(#fff,#e6edf4);color:var(--navy);box-shadow:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.15)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ffd45c;outline-offset:2px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.mt{margin-top:16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#1f6fae 0%,#03507d 45%,#022f4c 100%);transition:opacity .5s ease,visibility .5s;cursor:pointer}
+#intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:repeating-linear-gradient(-4deg,transparent 0 22px,rgba(255,255,255,.06) 22px 44px,transparent 44px 66px,rgba(200,40,60,.1) 66px 88px);-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000);animation:iFade .8s ease-out both}
+#intro .in{display:grid;justify-items:center;gap:18px;position:relative;z-index:1}
+#intro img{width:min(72vw,520px);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.35));animation:iLogo .7s cubic-bezier(.2,.7,.2,1) both}
+#intro .line{height:2px;width:min(60vw,420px);background:linear-gradient(90deg,transparent,#fff,transparent);transform:scaleX(0);animation:iLine .5s .3s ease-out forwards}
+#intro .st{color:#fff;letter-spacing:.5em;font-size:16px;opacity:0;animation:iFade .4s .5s ease-out forwards}
+#intro.out{opacity:0;visibility:hidden}
+@keyframes iLogo{from{opacity:0;transform:translateY(14px) scale(.94);filter:blur(8px) drop-shadow(0 6px 24px rgba(0,0,0,.35))}to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 6px 24px rgba(0,0,0,.35))}}
+@keyframes iLine{to{transform:scaleX(1)}}
+@keyframes iFade{from{opacity:0}to{opacity:1}}
+</style>
+<div id="intro" aria-hidden="true"><div class="in"><img src="logo.png" alt=""><div class="line"></div><div class="st">★ ★ ★</div></div></div>
+<script>
+{const el=document.getElementById('intro');let seen=false;
+ try{seen=sessionStorage.getItem('introSeen')==='1';sessionStorage.setItem('introSeen','1')}catch(e){}
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const hide=()=>{el.classList.add('out');setTimeout(()=>el.remove(),600)};
+ if(seen||rm){el.remove()}else{el.addEventListener('click',hide);setTimeout(hide,1400)}}
+</script>
+
+
+<style>
+.mast{background:radial-gradient(120% 140% at 20% 0%,#2a7cbf 0%,var(--navy) 45%,var(--deep) 100%);color:#fff;position:relative;overflow:hidden}
+.mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:repeating-linear-gradient(-4deg,transparent 0 22px,rgba(255,255,255,.07) 22px 44px,transparent 44px 66px,rgba(200,40,60,.12) 66px 88px);-webkit-mask:linear-gradient(transparent,#000);mask:linear-gradient(transparent,#000)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:18px 20px;position:relative;z-index:1}
+.mast img{height:clamp(54px,11vw,84px);width:auto;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.25))}
+.quote{font:italic 18px/1.35 Georgia,serif;max-width:30ch;text-align:right;opacity:.95}
+.quote small{display:block;font:500 12px "Red Hat Display",sans-serif;opacity:.8;margin-top:6px;letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:640px){.quote{display:none}.mast .wrap{justify-content:center}}
+nav{position:sticky;top:0;z-index:20;background:linear-gradient(#fff,#e9eef3);border-bottom:1px solid #c6d3de;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+:root[data-theme=dark] nav{background:linear-gradient(#123049,#0b2236);border-color:#1d3a52}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav{background:linear-gradient(#123049,#0b2236);border-color:#1d3a52}}
+nav .wrap{display:flex;align-items:center;gap:8px;height:56px}
+nav .links{display:flex;overflow-x:auto;scrollbar-width:none;flex:1;gap:2px}
+nav .links::-webkit-scrollbar{display:none}
+nav .links a{flex:none;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--hl);padding:10px 11px;border-radius:6px}
+nav .links a.cur{background:rgba(3,80,125,.1);box-shadow:inset 0 -3px 0 var(--red)}
+nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
+@media(max-width:420px){nav .links a{padding:10px 8px;font-size:13px}nav .btn{padding:0 12px}}
+</style>
+<header class="mast" id="top">
+  <div class="wrap">
+    <a href="#home"><img src="logo.png" alt="Noah for Miramar Commissioner"></a>
+    <div class="quote">“If you put me in the game, I won’t let you down.”<small>Noah Witherspoon</small></div>
+  </div>
+</header>
+<nav aria-label="Main">
+  <div class="wrap">
+    <div class="links" id="links"><a href="#home">Home</a><a href="#map">Map</a><a href="#media">Media</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#vote">Vote</a></div>
+    <a class="btn red" href="#join">Volunteer</a>
+  </div>
+</nav>
+
+<main class="wrap" id="view-home">
+
+<style>
+.feature{margin-top:16px;overflow:hidden;background:linear-gradient(180deg,#0b5a92,#03406a);color:#fff;border:0}
+.fbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;padding:clamp(22px,4vw,40px)}
+.fbody h1{font:400 clamp(30px,6vw,48px)/1.05 Georgia,serif;margin-bottom:12px}
+.fbody p{opacity:.92;font-size:17px;max-width:42ch}
+.fart{padding:0 8px}
+.fart img{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.ftabs{display:flex;overflow-x:auto;scrollbar-width:none;background:rgba(0,0,0,.22);border-top:1px solid rgba(255,255,255,.15)}
+.ftabs::-webkit-scrollbar{display:none}
+.ftabs button{flex:1 0 auto;background:none;border:0;color:#cfe2f3;font:600 14px "Red Hat Display",sans-serif;padding:14px 16px;min-height:48px;cursor:pointer;border-top:3px solid transparent}
+.ftabs button[aria-selected=true]{color:#fff;background:rgba(255,255,255,.08);border-top-color:var(--red)}
+@media(max-width:700px){.fbody{grid-template-columns:1fr}.fart{order:-1;padding:4px 24px 0}}
+</style>
+<section class="panel feature" id="plan" aria-label="Noah's plan">
+  <div class="fbody">
+    <div id="fcopy"></div>
+    <div class="fart"><img src="change.png" alt="It's time for change in Miramar"></div>
+  </div>
+  <div class="ftabs" role="tablist" id="ftabs"></div>
+</section>
+
+<style>
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;padding:18px 10px;min-height:112px;background:linear-gradient(180deg,#1f6fae,#064a7a);color:#fff;border-radius:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 2px 8px rgba(3,40,70,.15);font-weight:700;font-size:15px}
+.act svg{width:30px;height:30px}
+@media(max-width:700px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.act{min-height:100px}}
+</style>
+<section aria-label="Ways to help">
+  <div class="acts">
+    <a class="act" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg>Knock doors</a>
+    <a class="act" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.4v3a2 2 0 0 1-2.2 2A19.5 19.5 0 0 1 2.6 5.2 2 2 0 0 1 4.6 3h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.6 10.6a16 16 0 0 0 4.8 4.8l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>Make calls</a>
+    <a class="act" href="#vote"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.2 15 2 2 3.8-3.8"/></svg>Plan your vote</a>
+    <a class="act" href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L6 20"/></svg>See photos</a>
+  </div>
+</section>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:10px}
+.count{font-weight:700;color:var(--mute);font-size:14px}
+.count b{font:700 28px Georgia,serif;color:var(--red);margin-right:4px}
+.intro{color:var(--mute);max-width:64ch;margin-bottom:14px}
+.mapbox{position:relative;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,#0b4f80,#1f6aa6);aspect-ratio:3/1;touch-action:manipulation}
+@media(max-width:700px){.mapbox{aspect-ratio:2/1}.zoomed .mapnote{display:none}}
+.mapbox svg{position:absolute;inset:0;width:100%;height:100%}
+.zone{cursor:pointer;transition:opacity .3s}
+.zone path{stroke:#fff;stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.dim .zone:not(.on){opacity:.3}
+.road{stroke:rgba(255,255,255,.75);stroke-width:1.6;vector-effect:non-scaling-stroke;fill:none}
+.road.big{stroke:#ffe9a6;stroke-width:2.6}
+.rlab{fill:#fff;font-family:"Red Hat Display",sans-serif;font-weight:700;font-size:calc(13px * var(--k,1));paint-order:stroke;stroke:rgba(0,40,70,.7);stroke-width:calc(3px * var(--k,1))}
+.tiny .rlab{display:none}
+.zlab{fill:#fff;font-family:"Red Hat Display",sans-serif;font-weight:900;font-size:calc(22px * var(--k,1));pointer-events:none;paint-order:stroke;stroke:rgba(0,40,70,.55);stroke-width:calc(4px * var(--k,1));text-anchor:middle;dominant-baseline:middle}
+.pin{animation:pulse 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.3)}}
+.mapnote{position:absolute;right:10px;bottom:6px;font-size:12px;color:rgba(255,255,255,.85)}
+.back{position:absolute;right:10px;top:10px;min-height:40px;padding:0 14px;font-size:13px;display:none}
+.mapbox.zoomed .back{display:inline-flex}
+.zbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.zbtns button{min-height:52px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Red Hat Display",sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px}
+.zbtns button i{width:12px;height:12px;border-radius:50%;flex:none}
+.zbtns button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.info{border-left:4px solid var(--red);padding:4px 0 4px 14px;min-height:96px}
+.info h3{font:700 22px Georgia,serif;margin-bottom:6px}
+.info .fix{font-weight:700;color:var(--hl);margin:0}
+.info .where{font-size:14px;color:var(--mute)}
+@media(max-width:520px){.zbtns button{font-size:14px;flex-direction:column;gap:4px}}
+</style>
+<section class="panel pad mt" id="map">
+  <div class="top">
+    <div><div class="eyebrow">Interactive map of Miramar</div><h2>Map of Possibilities</h2></div>
+    <div class="count" id="count"></div>
+  </div>
+  <p class="intro">Miramar is a long, narrow city, stretching 14 miles from the Everglades to US 441. Every part of it has something we can fix. Tap an area to zoom in and see the issue there and Noah's plan for it.</p>
+  <div class="mapbox" id="mapbox">
+    <svg id="msvg" viewBox="-10 80 1420 345" role="img" aria-label="Map of Miramar, a long thin city between Pembroke Road and the Miami-Dade county line, split into West, Central and East">
+      <rect x="-200" y="0" width="1800" height="500" fill="none"/>
+      <g id="zones"></g>
+    </svg>
+    <button class="btn ghost back" id="back" type="button">Show all</button>
+    <div class="mapnote">Simplified map of Miramar</div>
+  </div>
+  <div class="zbtns" id="zbtns"></div>
+  <div class="info" id="info" aria-live="polite"></div>
+</section>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.creds{list-style:none;margin:14px 0 0;padding:0}
+.creds li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.creds li::before{content:"★";color:var(--red)}
+.dates{list-style:none;margin:14px 0 16px;padding:0}
+.dates li{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:baseline}
+.dates time{font:700 22px Georgia,serif;color:var(--red);white-space:nowrap}
+.dates span{display:block;color:var(--mute);font-size:14px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+</style>
+<div class="duo">
+  <section class="panel pad" id="about">
+    <div class="eyebrow">Meet Noah</div>
+    <h2>Hi, I'm your neighbor</h2>
+    <p style="margin-top:12px">I've been a journalist since 16 and wrote for USA Today and the Sun-Sentinel. But when I moved to Miramar, my focus changed. Let's win together.</p>
+    <ul class="creds">
+      <li>Journalist since 16, published in USA Today and the Sun-Sentinel</li>
+      <li>Five-time guest on South Florida radio</li>
+      <li>Campaign consultant who has knocked doors across Broward</li>
+    </ul>
+    <a class="btn blue mt" href="#media">Read Noah's work</a>
+  </section>
+  <section class="panel pad" id="vote">
+    <div class="eyebrow">Make a plan</div>
+    <h2>Vote March 9</h2>
+    <ul class="dates">
+      <li><time>Feb 8</time><div><b>Register to vote</b><span>Deadline Monday, Feb 8, 2027</span></div></li>
+      <li><time>Feb 25</time><div><b>Request a mail ballot</b><span>By 5 p.m. Thursday, Feb 25, 2027</span></div></li>
+      <li><time>Mar 9</time><div><b>Election Day</b><span>Tuesday, at your assigned polling place</span></div></li>
+    </ul>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn blue" href="https://www.browardvotes.gov/" target="_blank" rel="noopener">BrowardVotes.gov</a><a class="btn ghost" href="#events">See the calendar</a></div>
+  </section>
+</div>
+
+<style>
+.join{margin-top:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.jside{background:linear-gradient(180deg,var(--navy),var(--sky));color:#fff;padding:clamp(22px,4vw,36px)}
+.jside h2{margin-bottom:10px}
+.jside .ct{display:grid;gap:6px;margin-top:14px;font-weight:600}
+.jside .ct a{overflow-wrap:anywhere}
+form{padding:clamp(18px,3vw,30px);display:grid;gap:12px}
+label{display:grid;gap:5px;font-weight:700;font-size:14px}
+input{font:inherit;font-size:16px;min-height:48px;padding:10px 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{font-weight:700;font-size:14px;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-weight:500;cursor:pointer}
+.chk input{width:18px;height:18px;min-height:0;accent-color:var(--navy)}
+#done{display:none;background:var(--bg);border-radius:8px;padding:12px 14px;font-size:15px}
+#done pre{white-space:pre-wrap;font:14px/1.5 "Red Hat Display",sans-serif;margin:8px 0 10px}
+#done .b{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.join{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+</style>
+<section class="panel join" id="join">
+  <div class="jside">
+    <div class="eyebrow" style="color:#ffd0d6">Get involved</div>
+    <h2>Let's win together</h2>
+    <p>Knock doors, make calls, or put a sign in your yard.</p>
+    <div class="ct"><span>Call or text <a href="tel:+15619577748">(561) 957-7748</a></span><a href="mailto:noahwitherspoon307@gmail.com">noahwitherspoon307@gmail.com</a></div>
+  </div>
+  <form id="f" novalidate>
+    <div class="row"><label>First name<input id="fn" autocomplete="given-name"></label><label>Last name<input id="ln" autocomplete="family-name"></label></div>
+    <div class="row"><label>Phone<input id="ph" type="tel" inputmode="tel" autocomplete="tel"></label><label>Email<input id="em" type="email" inputmode="email" autocomplete="email"></label></div>
+    <fieldset><legend>I can help with</legend>
+      <label class="chk"><input type="checkbox" value="Phone bank">Calls</label>
+      <label class="chk"><input type="checkbox" value="Door knocking">Doors</label>
+      <label class="chk"><input type="checkbox" value="Yard sign">Yard sign</label>
+      <label class="chk"><input type="checkbox" value="Host an event">Host</label>
+    </fieldset>
+    <button class="btn red" type="submit">I'm in</button>
+    <div id="done" role="status"></div>
+  </form>
+</section>
+</main>
+
+<style>
+.vhead{background:linear-gradient(180deg,#0b5a92,#03406a);color:#fff;border:0;margin-top:16px;padding:clamp(22px,4vw,36px)}
+.vhead h1{font:400 clamp(30px,6vw,44px)/1.05 Georgia,serif;margin-bottom:8px}
+.vhead p{margin:0;opacity:.9;max-width:56ch}
+.vhead .eyebrow{color:#ffb3bd}
+.sub{font:700 14px "Red Hat Display",sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--hl);margin:26px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.mlist{display:grid;gap:14px}
+.mitem{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:start;padding:16px}
+.mitem img{width:100%;height:150px;object-fit:cover;object-position:center 30%;border-radius:6px;cursor:zoom-in;display:block;border:1px solid var(--line)}
+.badge{height:150px;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 34px Georgia,serif;color:#fff;text-align:center;line-height:1;padding:10px}
+.badge small{display:block;font:700 12px "Red Hat Display",sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-top:8px;opacity:.85}
+.mitem .go{font-weight:700;color:var(--hl);text-decoration:none;font-size:15px}
+.mitem .go:hover{text-decoration:underline}
+.mitem .src{font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.mitem h3{font:700 21px/1.2 Georgia,serif;margin:4px 0 8px}
+.mitem p{color:var(--mute);margin:0 0 10px}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--mute)}
+.empty{padding:20px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:10px;background:var(--card)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+@media(max-width:600px){.mitem{grid-template-columns:1fr}.mitem img{height:180px}.badge{height:90px;font-size:28px}}
+</style>
+<main class="wrap" id="view-media" hidden>
+  <section class="panel vhead">
+    <div class="eyebrow">Media</div>
+    <h1>Noah in the news</h1>
+    <p>Columns, radio and speeches from a Miramar neighbor who's been writing since 16.</p>
+  </section>
+  <div class="sub">Written</div>
+  <div class="mlist" id="written"></div>
+  <div class="sub">Speeches and appearances</div>
+  <div class="mlist" id="talks"></div>
+  <div class="sub">Radio and TV</div>
+  <div class="mlist" id="radio"></div>
+</main>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,240px),1fr));gap:10px;margin-top:16px}
+.ph{position:relative;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:zoom-in;aspect-ratio:3/4;background:#0b2236;box-shadow:0 2px 8px rgba(3,40,70,.15)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.ph:hover img{transform:scale(1.04)}
+.ph span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(0,20,40,.85));color:#fff;font:600 13px/1.3 "Red Hat Display",sans-serif;text-align:left}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(2,15,28,.94);display:grid;grid-template-rows:auto minmax(0,1fr) auto;color:#fff}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 12px}
+.lb .x{background:none;border:0;color:#fff;font-size:30px;line-height:1;width:48px;height:48px;cursor:pointer}
+.lb figure{margin:0;display:flex;align-items:center;justify-content:center;padding:0 8px;min-height:0}
+.lb figure img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.lb .cap{padding:12px 16px 18px;text-align:center;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lb .cap button{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+</style>
+<style>
+.cal{padding:clamp(14px,3vw,24px);margin-top:16px}
+.calhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.calhead h2{font-size:clamp(24px,5vw,30px)}
+.calnav{display:flex;gap:6px}
+.calnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.calnav button:disabled{opacity:.35;cursor:default}
+.dow,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow span{text-align:center;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;padding:4px 0}
+.day{position:relative;aspect-ratio:1/1;max-height:84px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 15px "Red Hat Display",sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.day.blank{visibility:hidden}
+.day.today{box-shadow:inset 0 0 0 2px var(--navy)}
+.day.has{background:linear-gradient(180deg,#eaf2fb,#d9e8f6);border-color:#9fc0e0}
+:root[data-theme=dark] .day.has{background:#123554;border-color:#2d5a82}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .day.has{background:#123554;border-color:#2d5a82}}
+.day.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.day .dots{display:flex;gap:3px;height:6px}
+.day .dots i{width:6px;height:6px;border-radius:50%}
+.past{opacity:.45}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:50%}
+.evlist{display:grid;gap:10px;margin-top:4px}
+.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px;align-items:start;border-left:5px solid var(--c)}
+.ev .dt{text-align:center;line-height:1}
+.ev .dt b{display:block;font:700 28px Georgia,serif;color:var(--red)}
+.ev .dt small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.ev h3{font:700 19px/1.2 Georgia,serif;margin:0 0 4px}
+.ev .meta{font-size:14px;color:var(--mute);margin-bottom:6px}
+.ev p{margin:0;font-size:15px}
+.ev a{color:var(--hl);font-weight:700}
+</style>
+<main class="wrap" id="view-events" hidden>
+  <section class="panel vhead">
+    <div class="eyebrow">Events</div>
+    <h1>Campaign calendar</h1>
+    <p>Key election dates and where to meet Noah. Tap a highlighted day to see what's happening.</p>
+  </section>
+  <section class="panel cal" aria-label="Calendar">
+    <div class="calhead"><h2 id="calm"></h2><div class="calnav"><button type="button" id="calp" aria-label="Previous month">‹</button><button type="button" id="caln" aria-label="Next month">›</button></div></div>
+    <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+    <div class="days" id="days"></div>
+    <div class="legend"><span><i style="background:#c8283c"></i>Election dates</span><span><i style="background:#03507d"></i>Campaign events</span></div>
+  </section>
+  <div class="sub" id="evhead">Coming up</div>
+  <div class="evlist" id="evlist"></div>
+</main>
+
+<main class="wrap" id="view-gallery" hidden>
+  <section class="panel vhead">
+    <div class="eyebrow">Gallery</div>
+    <h1>On the trail with Noah</h1>
+    <p>Speeches, events and the people of South Florida. Tap any photo to see it full size.</p>
+  </section>
+  <div class="sub">Listen to Noah's speeches</div>
+  <div class="empty"><b>Speech audio coming soon</b>Recordings of Noah's speeches will be posted here to listen to.</div>
+  <div class="sub">Photos</div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="bar"><span id="lbn"></span><button class="x" id="lbx" type="button" aria-label="Close">×</button></div>
+  <figure><img id="lbi" alt=""></figure>
+  <div class="cap"><button id="lbp" type="button" aria-label="Previous">‹</button><span id="lbc"></span><button id="lbnx" type="button" aria-label="Next">›</button></div>
+</div>
+
+<style>
+footer{margin-top:28px;background:var(--deep);color:#cfe0ee;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
+footer img{height:52px;width:auto}
+.paid{background:#fff;color:#111;padding:6px 12px}
+</style>
+<footer><div class="wrap"><img src="logo.png" alt="Noah for Miramar Commissioner"><div class="paid">Paid for by Noah for Miramar Campaign Committee</div></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Views (tabs) ---------- */
+const views={media:'view-media',gallery:'view-gallery',events:'view-events'};
+const route=()=>{
+  const h=location.hash.slice(1);
+  const v=views[h]?h:'home';
+  for(const [k,id] of Object.entries(views))$(id).hidden=k!==v;
+  $('view-home').hidden=v!=='home';
+  document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(v==='home'?(h&&$(h)?h:'home'):v)));
+  if(v!=='home'||h==='home'||!h){window.scrollTo({top:v==='home'&&!h?0:$('top').offsetHeight,behavior:'instant'})}
+  else{const el=$(h);if(el)requestAnimationFrame(()=>el.scrollIntoView())}
+  if(v==='home')requestAnimationFrame(refit);
+};
+addEventListener('hashchange',route);
+
+/* ---------- Feature tabs ---------- */
+const tabs=[
+  ['Clean air','I will <b>ban</b> the harmful trash incinerator.','Miramar families shouldn’t breathe Miami-Dade’s trash smoke. I’ll keep fighting any incinerator near our homes.','#map','See the map'],
+  ['East Miramar roads','I will <b>repair</b> our roads in East Miramar.','East Miramar has waited long enough. Potholes and flooded streets get fixed, not pushed to next year.','#map','See the map'],
+  ['Infrastructure','I will <b>restore</b> our aging infrastructure.','Drainage, water lines, sidewalks and lighting: the basics that keep a city running and families safe.','#map','See the map'],
+  ['Get to work','It’s time to <b>get to work.</b>','If you put me in the game, I won’t let you down. Join the team and let’s bring change to Miramar.','#join','Join the team']
+];
+$('ftabs').innerHTML=tabs.map(t=>`<button role="tab" type="button">${t[0]}</button>`).join('');
+const showTab=i=>{const t=tabs[i];
+  $('fcopy').innerHTML=`<div class="eyebrow" style="color:#ffb3bd">My promise</div><h1>${t[1]}</h1><p>${t[2]}</p><a class="btn red" href="${t[3]}">${t[4]}</a>`;
+  [...$('ftabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
+[...$('ftabs').children].forEach((b,i)=>b.addEventListener('click',()=>showTab(i)));
+showTab(0);
+
+/* ---------- Countdown ---------- */
+const today=new Date();today.setHours(0,0,0,0);
+const days=Math.round((new Date(2027,2,9)-today)/864e5);
+$('count').innerHTML=days>0?`<b>${days}</b> days to Election Day`:days===0?'<b>Today</b> is Election Day':'';
+
+/* ---------- Map of Possibilities ----------
+   Outline traced from the City of Miramar polling-precinct map. 100 units ~ 1 mile.
+   North = Pembroke Rd, south = Honey Hill Rd (west) / County Line Rd (east of Red Rd),
+   west = Everglades edge past US 27, east = US 441. */
+const OUT=[[0,127],[287,127],[287,121],[961,121],[961,116],[1060,116],[1060,110],[1146,110],[1146,105],[1264,105],[1289,100],[1400,100],
+  [1400,267],[871,270],[871,360],[0,362]];
+const clipX=(poly,x,keepLeft)=>{const out=[];for(let i=0;i<poly.length;i++){const P=poly[i],Q=poly[(i+1)%poly.length];
+  const pin=keepLeft?P[0]<=x:P[0]>=x,qin=keepLeft?Q[0]<=x:Q[0]>=x;
+  if(pin)out.push(P);if(pin!==qin){const t=(x-P[0])/(Q[0]-P[0]);out.push([x,P[1]+t*(Q[1]-P[1])])}}return out};
+const piece=(a,b)=>clipX(clipX(OUT,a,false),b,true);
+const d=pts=>'M'+pts.map(p=>p.map(v=>+v.toFixed(1)).join(' ')).join('L')+'Z';
+const northAt=x=>{for(let i=0;i<11;i++){const [x1,y1]=OUT[i],[x2,y2]=OUT[i+1];if(x>=x1&&x<=x2)return x2===x1?Math.min(y1,y2):y1+(y2-y1)*(x-x1)/(x2-x1)}return 100};
+const southAt=x=>x<871?361:268;
+const zones=[
+  {id:'west',name:'West Miramar',short:'West',color:'#c8283c',a:0,b:549,box:[-10,80,610,340],lx:270,ly:250,
+   where:'Everglades edge to I-75',
+   issue:'Keep the incinerator out',
+   text:'Miami-Dade has been looking for a new trash incinerator since its Doral plant burned in 2023. One proposed site at the old Opa-locka West Airport sat just south of West Miramar. That site was dropped after residents fought back, but the county’s newest option is still a couple of miles from our city.',
+   fix:'Noah will fight any incinerator near Miramar homes and stand with West Miramar families for clean air.'},
+  {id:'central',name:'Central Miramar',short:'Central',color:'#4a8ec4',a:549,b:1150,box:[500,72,700,320],lx:850,ly:180,
+   where:'I-75 to University Dr',
+   issue:'Traffic and smart growth',
+   text:'Central Miramar is home to Town Center and City Hall, and it is where the city keeps growing. Pembroke Road and Miramar Parkway carry heavy daily traffic, and the city plans to widen and extend them out to US 27 over the next several years.',
+   fix:'Noah will push for safer, faster commutes and road projects finished on time and on budget.'},
+  {id:'east',name:'East Miramar',short:'East',color:'#f0a830',a:1150,b:1400,box:[1090,62,330,240],lx:1275,ly:180,
+   where:'University Dr to US 441, including Historic Miramar',
+   issue:'Fix flooding, roads and old pipes',
+   text:'East Miramar is the city’s oldest area. Historic Miramar has dealt with flooded streets like Coral Boulevard, and the city is still upgrading its drainage, fire hydrants and water lines.',
+   fix:'Noah will repair East Miramar’s roads and restore its aging infrastructure.'}
+];
+$('zones').innerHTML=zones.map(z=>`<g class="zone" data-z="${z.id}"><path d="${d(piece(z.a,z.b))}" fill="${z.color}" fill-opacity=".75"/></g>`).join('');
+$('zbtns').innerHTML=zones.map(z=>`<button type="button" data-z="${z.id}" aria-pressed="false"><i style="background:${z.color}"></i>${z.name}</button>`).join('');
+
+const svg=$('msvg'),box=$('mapbox');
+let cur=[-10,80,1420,345],anim,sel=null;
+const fit=b=>{const r=(box.clientWidth||3)/(box.clientHeight||1);let [x,y,w,h]=b;
+  if(w/h<r){const nw=h*r;x-=(nw-w)/2;w=nw}else{const nh=w/r;y-=(nh-h)/2;h=nh}return[x,y,w,h]};
+const tween=(to,instant)=>{cancelAnimationFrame(anim);const from=cur.slice(),t0=performance.now(),
+  dur=instant||matchMedia('(prefers-reduced-motion:reduce)').matches?0:650;
+  const step=now=>{const k=dur?Math.min(1,(now-t0)/dur):1,e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+    cur=from.map((v,i)=>v+(to[i]-v)*e);svg.setAttribute('viewBox',cur.join(' '));scaleLabels();if(k<1)anim=requestAnimationFrame(step)};
+  anim=requestAnimationFrame(step)};
+const scaleLabels=()=>{const k=cur[2]/(box.clientWidth||1);svg.style.setProperty('--k',k);0};
+const ALL=[-20,85,1440,295];
+const overview=instant=>{sel=null;tween(fit(ALL),instant);box.classList.remove('zoomed','dim');
+  svg.querySelectorAll('.zone').forEach(g=>g.classList.remove('on'));
+  $('zbtns').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+  $('info').innerHTML='<h3>Tap an area to explore</h3><p>Choose West, Central or East Miramar to zoom in and see what we can fix there.</p>'};
+const pick=(id,instant)=>{sel=id;const z=zones.find(q=>q.id===id);tween(fit(z.box),instant);box.classList.add('zoomed','dim');
+  svg.querySelectorAll('.zone').forEach(g=>g.classList.toggle('on',g.dataset.z===id));
+  $('zbtns').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===id));
+  $('info').innerHTML=`<div class="eyebrow">${esc(z.name)}</div><div class="where">${esc(z.where)}</div><h3 style="margin-top:6px">${esc(z.issue)}</h3><p>${esc(z.text)}</p><p class="fix">${esc(z.fix)}</p>`};
+const refit=()=>sel?pick(sel,true):overview(true);
+svg.querySelectorAll('.zone').forEach(g=>g.addEventListener('click',()=>pick(g.dataset.z)));
+$('zbtns').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>b.getAttribute('aria-pressed')==='true'?overview():pick(b.dataset.z)));
+$('back').addEventListener('click',()=>overview());
+const ro=new ResizeObserver(refit);ro.observe(box);
+
+/* ---------- Media ---------- */
+const WJ={b:'WJ',c:'#7a1f2b',n:'The Western Journal'};
+const written=[
+  {badge:{b:'USA TODAY',c:'#0b5fa5',n:'Inauguration Day 2025'},src:'USA Today · Opinion · Jan 20, 2025',title:'USA Today Forum: Inauguration Day and the first 100 days',
+   text:'Noah’s piece on war ran third in USA Today’s Inauguration Day Forum, where the paper featured readers’ views on what the new administration’s first 100 days should bring.',url:'https://www.usatoday.com/story/opinion/voices/2025/01/20/trump-inauguration-first-100-days-forum-responses/77727664007/',go:'Read it on USA Today',tags:['Opinion','National']},
+  {badge:{b:'SUN SENTINEL',c:'#0e5a8a',n:'South Florida'},src:'South Florida Sun Sentinel · Opinion',title:'Guest columnist',
+   text:'Noah’s guest column on Florida politics ran in the opinion pages of South Florida’s hometown paper.',tags:['Op-ed','Print']},
+  {badge:{b:'WJ',c:'#7a1f2b',n:'The Western Journal'},src:'The Western Journal · Dec 24, 2024',title:'Former Al-Qaeda Members Take Control of Syria: Everything You Need to Know',
+   url:'https://www.westernjournal.com/former-al-qaeda-members-take-control-syria-everything-need-know/',tags:['World news']}
+];
+const talks=[
+  {img:'img/p04t.jpg',src:'Wynmoor club',title:'Opening speech',text:'Noah gave the opening speech at the Wynmoor club, at an event featuring Roger Stone.',tags:['Speech']},
+  {img:'img/p11.jpg',src:'Kings Point community meeting',title:'Featured speaker',text:'Noah spoke with Kings Point residents about the issues facing South Florida families.',tags:['Speech']}
+];
+const radio=[
+  {badge:{b:'OAN',c:'#0e2a47',n:'One America News'},src:'One America News · National TV',title:'“The Choice Is Clear”',text:'Noah joined One America News as a featured guest.',url:'https://www.facebook.com/OneAmericaNewsNetwork/videos/the-choice-is-clear-writer-for-the-weston-journal-and-president-of-the-turning-p/907326015621777/',go:'Watch the interview',tags:['TV','Video']},
+  {badge:{b:'850',c:'#c8283c',n:'WFTL'},src:'850 WFTL · Aug 24, 2026',title:'The Joyce Kaufman Show',
+   text:'Noah joined Joyce Kaufman at the end of the show to talk about voting.',url:'https://www.850wftl.com/shows/joyce-kaufman/',go:'Find it in the 850 WFTL archive',tags:['Radio']},
+  {badge:{b:'850',c:'#c8283c',n:'WFTL'},src:'850 WFTL · Apr 21, 2026',title:'The Joyce Kaufman Show',
+   text:'Noah called in to talk about opportunities for young people and his experiences in South Florida politics.',url:'https://www.850wftl.com/shows/joyce-kaufman/',go:'Find it in the 850 WFTL archive',tags:['Radio']},
+  {badge:{b:'850',c:'#c8283c',n:'WFTL'},src:'850 WFTL · Sep 17, 2025',title:'The Joyce Kaufman Show',
+   text:'Noah joined the show to talk about free speech.',url:'https://podscan.fm/podcasts/the-joyce-kaufman-show/episodes/the-joyce-kaufman-show-91725-noah-witherspoon-of-turning-point-usa-joins-the-show-violent-acts-by-transgendered-people-freedom-of-speech-and-cancel-culture',go:'Listen to the episode',tags:['Radio']},
+  {badge:{b:'850',c:'#c8283c',n:'WFTL'},src:'850 WFTL · Jan 15, 2025',title:'The Joyce Kaufman Show',
+   text:'Noah called in to talk about being a young activist in South Florida.',url:'https://www.ivoox.com/en/the-joyce-kaufman-show-1-15-25-audios-mp3_rf_137810266_1.html',go:'Listen to the episode',tags:['Radio']}
+];
+const card=(m,i,list)=>{
+  const pic=m.img?`<img src="${m.img}" alt="${esc(m.title)}" data-list="${list}" data-i="${i}" loading="lazy">`
+    :`<div class="badge" style="background:linear-gradient(160deg,${m.badge.c},#03243b)">${esc(m.badge.b)}<small>${esc(m.badge.n)}</small></div>`;
+  const link=m.url?`<a class="go" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(m.go||'Read the article')} →</a>`:'';
+  return `<article class="panel mitem">${pic}<div><div class="src">${esc(m.src)}</div><h3>${esc(m.title)}</h3>${m.text?`<p>${esc(m.text)}</p>`:''}<div class="tagrow" style="margin-bottom:8px">${m.tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>${link}</div></article>`};
+$('written').innerHTML=written.map((m,i)=>card(m,i,'written')).join('');
+$('talks').innerHTML=talks.map((m,i)=>card(m,i,'talks')).join('');
+$('radio').innerHTML=radio.map((m,i)=>card(m,i,'radio')).join('');
+
+/* ---------- Gallery ---------- */
+const photos=[
+  ['p13','With Florida Governor-elect Byron Donalds'],
+  ['p06','With longtime presidential advisor Roger Stone at the Wynmoor club'],
+  ['p10','With State Representative Hillary Cassel'],
+  ['p01','With Broward County School Board Member Cervera at a community breakfast'],
+  ['p04c','Giving the opening speech at the Wynmoor club'],
+  ['p11','Speaking at a Kings Point community meeting'],
+  ['p12','Speaking at a Kings Point community meeting'],
+  ['p07','Kings Point welcomes Noah'],
+  ['p05','At a holiday party'],
+  ['p02','At a South Florida dinner event'],
+  ['p09','At a campaign event'],
+  ['p03','At a holiday gathering']
+];
+$('grid').innerHTML=photos.map(([f,c],i)=>`<button class="ph" type="button" data-list="photos" data-i="${i}"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join('');
+
+/* ---------- Lightbox ---------- */
+const lists={photos:photos.map(([f,c])=>({img:`img/${f}.jpg`,cap:c})),written:written.map(m=>({img:m.img,cap:m.title})),talks:talks.map(m=>({img:m.img,cap:m.src+' · '+m.title})),radio:[]};
+let L=null,I=0,lastFocus=null;
+const show=()=>{const it=lists[L][I];$('lbi').src=it.img;$('lbi').alt=it.cap;$('lbc').textContent=it.cap;$('lbn').textContent=`${I+1} / ${lists[L].length}`;
+  $('lbp').style.visibility=$('lbnx').style.visibility=lists[L].length>1?'visible':'hidden'};
+const open=(l,i)=>{if(!lists[l]||!lists[l].length)return;L=l;I=i;lastFocus=document.activeElement;$('lb').hidden=false;document.body.style.overflow='hidden';show();$('lbx').focus()};
+const close=()=>{$('lb').hidden=true;document.body.style.overflow='';lastFocus&&lastFocus.focus()};
+const step=d=>{I=(I+d+lists[L].length)%lists[L].length;show()};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-list]');if(t)open(t.dataset.list,+t.dataset.i)});
+$('lbx').addEventListener('click',close);$('lbp').addEventListener('click',()=>step(-1));$('lbnx').addEventListener('click',()=>step(1));
+$('lb').addEventListener('click',e=>{if(e.target===$('lb')||e.target.tagName==='FIGURE')close()});
+addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('lb').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
+
+/* ---------- Volunteer form ---------- */
+const f=$('f'),done=$('done');
+f.addEventListener('submit',e=>{e.preventDefault();
+  const v=id=>$(id).value.trim();done.style.display='block';
+  if(!v('fn')||(!v('em')&&!v('ph'))){done.textContent='Please add your first name and a phone or email.';return}
+  const helps=[...f.querySelectorAll('fieldset input:checked')].map(x=>x.value);
+  const msg=`I want to volunteer for Noah!\nName: ${v('fn')} ${v('ln')}\nPhone: ${v('ph')||'-'}\nEmail: ${v('em')||'-'}\nI can help with: ${helps.join(', ')||'Anything'}`;
+  const body=encodeURIComponent(msg);
+  done.innerHTML=`<b>Thanks, ${esc(v('fn'))}!</b> Send this to the campaign:<pre>${esc(msg)}</pre><div class="b"><a class="btn blue" href="sms:+15619577748?&body=${body}">Text it</a><a class="btn blue" href="mailto:noahwitherspoon307@gmail.com?subject=Volunteer&body=${body}">Email it</a><button type="button" class="btn ghost" id="cp">Copy</button></div>`;
+  $('cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(msg);ev.target.textContent='Copied'}catch(err){ev.target.textContent='Select the text'}});
+});
+
+/* ---------- Events calendar ----------
+   To add an event, add a line to EVENTS: date (YYYY-MM-DD), type ('vote' or 'campaign'), title, time, place, text, url. */
+const EVENTS=[
+  {date:'2027-02-08',type:'vote',title:'Voter registration deadline',time:'All day',place:'Broward County',text:'Last day to register to vote in the March 9 Miramar election.',url:'https://www.browardvotes.gov/'},
+  {date:'2027-02-25',type:'vote',title:'Last day to request a mail ballot',time:'By 5:00 p.m.',place:'Broward Supervisor of Elections',text:'Request your vote-by-mail ballot so it can be mailed to you.',url:'https://www.browardvotes.gov/'},
+  {date:'2027-03-09',type:'vote',title:'Election Day',time:'Tuesday',place:'Your assigned polling place',text:'Vote for Noah Witherspoon for Miramar City Commission.',url:'https://www.browardvotes.gov/'}
+];
+const TC={vote:'#c8283c',campaign:'#03507d'};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const tday=new Date();tday.setHours(0,0,0,0);const tkey=ymd(tday);
+const first=new Date(tday.getFullYear(),tday.getMonth(),1), last=new Date(2027,2,1);
+let cm=new Date(first), selDay=null;
+const evOn=k=>EVENTS.filter(e=>e.date===k);
+const evCard=e=>{const d=parse(e.date);return `<article class="panel ev${e.date<tkey?' past':''}" style="--c:${TC[e.type]}"><div class="dt"><small>${MON[d.getMonth()].slice(0,3)}</small><b>${d.getDate()}</b></div><div><h3>${esc(e.title)}</h3><div class="meta">${esc(e.time)} · ${esc(e.place)}</div>${e.text?`<p>${esc(e.text)}</p>`:''}${e.url?`<p style="margin-top:6px"><a href="${esc(e.url)}" target="_blank" rel="noopener">More info →</a></p>`:''}</div></article>`};
+const renderList=()=>{
+  if(selDay){const list=evOn(selDay),d=parse(selDay);
+    $('evhead').textContent=`${MON[d.getMonth()]} ${d.getDate()}`;
+    $('evlist').innerHTML=list.length?list.map(evCard).join(''):'<div class="empty"><b>Nothing scheduled</b>No events on this day yet.</div>';return}
+  $('evhead').textContent='Coming up';
+  const up=EVENTS.filter(e=>e.date>=tkey).sort((a,b)=>a.date<b.date?-1:1);
+  $('evlist').innerHTML=(up.length?up.map(evCard).join(''):'')+(up.some(e=>e.type==='campaign')?'':'<div class="empty"><b>Campaign events coming soon</b>Meet-and-greets, canvasses and community meetings will be posted here.</div>');
+};
+const renderCal=()=>{
+  $('calm').textContent=`${MON[cm.getMonth()]} ${cm.getFullYear()}`;
+  const start=cm.getDay(),n=new Date(cm.getFullYear(),cm.getMonth()+1,0).getDate();let h='';
+  for(let i=0;i<start;i++)h+='<span class="day blank"></span>';
+  for(let d=1;d<=n;d++){const k=ymd(new Date(cm.getFullYear(),cm.getMonth(),d)),ev=evOn(k);
+    h+=`<button type="button" class="day${k===tkey?' today':''}${ev.length?' has':''}${k===selDay?' sel':''}" data-k="${k}" aria-label="${MON[cm.getMonth()]} ${d}${ev.length?', '+ev.length+' event':''}">${d}<span class="dots">${ev.map(e=>`<i style="background:${TC[e.type]}"></i>`).join('')}</span></button>`}
+  $('days').innerHTML=h;
+  $('calp').disabled=cm<=first;$('caln').disabled=cm>=last;
+};
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day[data-k]');if(!b)return;selDay=selDay===b.dataset.k?null:b.dataset.k;renderCal();renderList()});
+$('calp').addEventListener('click',()=>{cm=new Date(cm.getFullYear(),cm.getMonth()-1,1);renderCal()});
+$('caln').addEventListener('click',()=>{cm=new Date(cm.getFullYear(),cm.getMonth()+1,1);renderCal()});
+addEventListener('keydown',e=>{if($('view-events').hidden||!$('lb').hidden)return;if(e.key==='ArrowLeft'&&!$('calp').disabled)$('calp').click();if(e.key==='ArrowRight'&&!$('caln').disabled)$('caln').click()});
+renderCal();renderList();
+
+route();
+}
+</script>
+</body>
+</html>
