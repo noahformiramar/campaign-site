@@ -80,7 +80,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
 </header>
 <nav aria-label="Main">
   <div class="wrap">
-    <div class="links" id="links"><a href="#home">Home</a><a href="#map">Map</a><a href="#media">Media</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#vote">Vote</a></div>
+    <div class="links" id="links"><a href="#home">Home</a><a href="#map">Map</a><a href="#media">Media</a><a href="#ads">Ads</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#vote">Vote</a></div>
     <a class="btn red" href="#join">Volunteer</a>
   </div>
 </nav>
@@ -98,12 +98,23 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
 .ftabs::-webkit-scrollbar{display:none}
 .ftabs button{flex:1 0 auto;background:none;border:0;color:#cfe2f3;font:600 14px "Red Hat Display",sans-serif;padding:14px 16px;min-height:48px;cursor:pointer;border-top:3px solid transparent}
 .ftabs button[aria-selected=true]{color:#fff;background:rgba(255,255,255,.08);border-top-color:var(--red)}
-@media(max-width:700px){.fbody{grid-template-columns:1fr}.fart{order:-1;padding:4px 24px 0}}
+@media(max-width:700px){.fbody{grid-template-columns:1fr}.fart{order:-1;padding:4px 24px 0}.fart.vid{padding:0}}
+.vplay{position:relative;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 0 4px rgba(255,255,255,.12),0 10px 28px rgba(0,0,0,.35);aspect-ratio:16/9}
+.vplay video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.vplay .pbtn{position:absolute;inset:0;border:0;padding:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,20,40,.55));cursor:pointer;display:grid;place-items:center}
+.vplay .pbtn i{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#4a9ee0,#0a5c9c);box-shadow:0 0 0 3px #fff,0 4px 14px rgba(0,0,0,.4);display:grid;place-items:center}
+.vplay .pbtn i::after{content:"";margin-left:5px;border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.vplay .pbtn span{position:absolute;left:12px;bottom:10px;color:#fff;font:700 13px "Red Hat Display",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.vplay.on .pbtn{display:none}
+.fbody h1.ad{font:400 clamp(40px,8vw,64px)/1 Georgia,serif;text-transform:uppercase;letter-spacing:.02em}
+.btn.watch{background:linear-gradient(#fff,#dfe8f1);color:var(--navy);text-transform:uppercase;letter-spacing:.06em;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,0,0,.25)}
+.btn.watch::before{content:"";margin-right:10px;border-left:11px solid var(--red);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.adlinks{margin-top:14px;font-size:14px}.adlinks a{color:#cfe2f3;font-weight:700}
 </style>
 <section class="panel feature" id="plan" aria-label="Noah's plan">
   <div class="fbody">
     <div id="fcopy"></div>
-    <div class="fart"><img src="change.png" alt="It's time for change in Miramar"></div>
+    <div class="fart" id="fart"><img src="change.png" alt="It's time for change in Miramar" id="fimg"><div class="vplay" id="fvid" hidden><video src="ads/light-em-up.mp4" poster="ads/light-em-up.jpg" playsinline preload="none" aria-label="Light 'Em Up campaign ad"></video><button class="pbtn" type="button" aria-label="Play the Light 'Em Up ad"><i></i><span>Watch · 0:34</span></button></div></div>
   </div>
   <div class="ftabs" role="tablist" id="ftabs"></div>
 </section>
@@ -346,6 +357,24 @@ legend{font-weight:700;font-size:14px;margin-bottom:6px}
   <div class="evlist" id="evlist"></div>
 </main>
 
+<style>
+.adgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
+.adcard{overflow:hidden}
+.adcard .vplay{border-radius:0;box-shadow:none}
+.adcard .txt{padding:16px 18px 20px}
+.adcard h3{font:400 30px/1 Georgia,serif;text-transform:uppercase;margin:6px 0 8px}
+.adcard p{color:var(--mute);margin:0}
+.new{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+</style>
+<main class="wrap" id="view-ads" hidden>
+  <section class="panel vhead">
+    <div class="eyebrow">Video</div>
+    <h1>Watch the newest ads</h1>
+    <p>Our latest campaign ads, newest first. Share them with a neighbor.</p>
+  </section>
+  <div class="adgrid" id="adgrid"></div>
+</main>
+
 <main class="wrap" id="view-gallery" hidden>
   <section class="panel vhead">
     <div class="eyebrow">Gallery</div>
@@ -376,10 +405,11 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- Views (tabs) ---------- */
-const views={media:'view-media',gallery:'view-gallery',events:'view-events'};
+const views={media:'view-media',ads:'view-ads',gallery:'view-gallery',events:'view-events'};
 const route=()=>{
   const h=location.hash.slice(1);
   const v=views[h]?h:'home';
+  document.querySelectorAll('video').forEach(x=>x.pause());
   for(const [k,id] of Object.entries(views))$(id).hidden=k!==v;
   $('view-home').hidden=v!=='home';
   document.querySelectorAll('#links a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(v==='home'?(h&&$(h)?h:'home'):v)));
@@ -391,17 +421,31 @@ addEventListener('hashchange',route);
 
 /* ---------- Feature tabs ---------- */
 const tabs=[
+  ['“Light ’Em Up” Ad'],
   ['Clean air','I will <b>ban</b> the harmful trash incinerator.','Miramar families shouldn’t breathe Miami-Dade’s trash smoke. I’ll keep fighting any incinerator near our homes.','#map','See the map'],
   ['East Miramar roads','I will <b>repair</b> our roads in East Miramar.','East Miramar has waited long enough. Potholes and flooded streets get fixed, not pushed to next year.','#map','See the map'],
   ['Infrastructure','I will <b>restore</b> our aging infrastructure.','Drainage, water lines, sidewalks and lighting: the basics that keep a city running and families safe.','#map','See the map'],
   ['Get to work','It’s time to <b>get to work.</b>','If you put me in the game, I won’t let you down. Join the team and let’s bring change to Miramar.','#join','Join the team']
 ];
 $('ftabs').innerHTML=tabs.map(t=>`<button role="tab" type="button">${t[0]}</button>`).join('');
-const showTab=i=>{const t=tabs[i];
-  $('fcopy').innerHTML=`<div class="eyebrow" style="color:#ffb3bd">My promise</div><h1>${t[1]}</h1><p>${t[2]}</p><a class="btn red" href="${t[3]}">${t[4]}</a>`;
+const fv=$('fvid'),fvv=fv.querySelector('video');
+const playV=w=>{const v=w.querySelector('video');w.classList.add('on');v.controls=true;v.play().catch(()=>{})};
+document.addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b)playV(b.parentElement)});
+const showTab=i=>{const t=tabs[i],ad=i===0;
+  fvv.pause();fv.hidden=!ad;$('fimg').hidden=ad;$('fart').classList.toggle('vid',ad);
+  $('fcopy').innerHTML=ad?`<div class="eyebrow" style="color:#ffb3bd">New ad</div><h1 class="ad">“Light ’Em Up”</h1><p>Energy. He has it. It’s time to move.</p><button class="btn watch" type="button" id="fwatch">Watch the video</button><div class="adlinks"><a href="#ads">See all ads →</a></div>`
+    :`<div class="eyebrow" style="color:#ffb3bd">My promise</div><h1>${t[1]}</h1><p>${t[2]}</p><a class="btn red" href="${t[3]}">${t[4]}</a>`;
+  if(ad)$('fwatch').addEventListener('click',()=>{playV(fv);fv.scrollIntoView({block:'center',behavior:'smooth'})});
   [...$('ftabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
 [...$('ftabs').children].forEach((b,i)=>b.addEventListener('click',()=>showTab(i)));
 showTab(0);
+
+/* ---------- Ads ---------- */
+const ADS=[
+  ['light-em-up','“Light ’Em Up”','Energy. He has it. It’s time to move.','0:34',true],
+  ['hope','“Hope”','Hope isn’t a construct. Miramar, it’s our time.','0:30',false]
+];
+$('adgrid').innerHTML=ADS.map(a=>`<article class="panel adcard"><div class="vplay"><video src="ads/${a[0]}.mp4" poster="ads/${a[0]}.jpg" playsinline preload="none"></video><button class="pbtn" type="button" aria-label="Play ${esc(a[1])}"><i></i><span>Watch · ${a[3]}</span></button></div><div class="txt"><div class="eyebrow">Campaign ad${a[4]?'<span class="new">NEW</span>':''}</div><h3>${a[1]}</h3><p>${a[2]}</p></div></article>`).join('');
 
 /* ---------- Countdown ---------- */
 const today=new Date();today.setHours(0,0,0,0);
