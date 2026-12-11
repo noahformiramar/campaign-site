@@ -442,7 +442,8 @@ showTab(0);
 
 /* ---------- Ads ---------- */
 const ADS=[
-  ['light-em-up','“He’s on Fire”','Energy. He has it. It’s time to move.','0:34',true],
+  ['every-dollar','“Every Dollar”','Where does the money go? An independent audit, and every dollar put to work for Miramar.','0:43',true],
+  ['light-em-up','“He’s on Fire”','Energy. He has it. It’s time to move.','0:34',false],
   ['hope','“Hope”','Hope isn’t a construct. Miramar, it’s our time.','0:30',false]
 ];
 $('adgrid').innerHTML=ADS.map(a=>`<article class="panel adcard"><div class="vplay"><video src="ads/${a[0]}.mp4" poster="ads/${a[0]}.jpg" playsinline preload="none"></video><button class="pbtn" type="button" aria-label="Play ${esc(a[1])}"><i></i><span>Watch · ${a[3]}</span></button></div><div class="txt"><div class="eyebrow">Campaign ad${a[4]?'<span class="new">NEW</span>':''}</div><h3>${a[1]}</h3><p>${a[2]}</p></div></article>`).join('');
