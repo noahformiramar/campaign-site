@@ -114,7 +114,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
 <section class="panel feature" id="plan" aria-label="Noah's plan">
   <div class="fbody">
     <div id="fcopy"></div>
-    <div class="fart" id="fart"><img src="change.png" alt="It's time for change in Miramar" id="fimg"><div class="vplay" id="fvid" hidden><video src="ads/light-em-up.mp4" poster="ads/light-em-up.jpg" playsinline preload="none" aria-label="Light 'Em Up campaign ad"></video><button class="pbtn" type="button" aria-label="Play the Light 'Em Up ad"><i></i><span>Watch · 0:34</span></button></div></div>
+    <div class="fart" id="fart"><img src="change.png" alt="It's time for change in Miramar" id="fimg"><div class="vplay" id="fvid" hidden><video src="ads/light-em-up.mp4" poster="ads/light-em-up.jpg" playsinline preload="none" aria-label="He's on Fire campaign ad"></video><button class="pbtn" type="button" aria-label="Play the He's on Fire ad"><i></i><span>Watch · 0:34</span></button></div></div>
   </div>
   <div class="ftabs" role="tablist" id="ftabs"></div>
 </section>
@@ -421,7 +421,7 @@ addEventListener('hashchange',route);
 
 /* ---------- Feature tabs ---------- */
 const tabs=[
-  ['“Light ’Em Up” Ad'],
+  ['“He’s on Fire” Ad'],
   ['Clean air','I will <b>ban</b> the harmful trash incinerator.','Miramar families shouldn’t breathe Miami-Dade’s trash smoke. I’ll keep fighting any incinerator near our homes.','#map','See the map'],
   ['East Miramar roads','I will <b>repair</b> our roads in East Miramar.','East Miramar has waited long enough. Potholes and flooded streets get fixed, not pushed to next year.','#map','See the map'],
   ['Infrastructure','I will <b>restore</b> our aging infrastructure.','Drainage, water lines, sidewalks and lighting: the basics that keep a city running and families safe.','#map','See the map'],
@@ -433,7 +433,7 @@ const playV=w=>{const v=w.querySelector('video');w.classList.add('on');v.control
 document.addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b)playV(b.parentElement)});
 const showTab=i=>{const t=tabs[i],ad=i===0;
   fvv.pause();fv.hidden=!ad;$('fimg').hidden=ad;$('fart').classList.toggle('vid',ad);
-  $('fcopy').innerHTML=ad?`<div class="eyebrow" style="color:#ffb3bd">New ad</div><h1 class="ad">“Light ’Em Up”</h1><p>Energy. He has it. It’s time to move.</p><button class="btn watch" type="button" id="fwatch">Watch the video</button><div class="adlinks"><a href="#ads">See all ads →</a></div>`
+  $('fcopy').innerHTML=ad?`<div class="eyebrow" style="color:#ffb3bd">New ad</div><h1 class="ad">“He’s on Fire”</h1><p>Energy. He has it. It’s time to move.</p><button class="btn watch" type="button" id="fwatch">Watch the video</button><div class="adlinks"><a href="#ads">See all ads →</a></div>`
     :`<div class="eyebrow" style="color:#ffb3bd">My promise</div><h1>${t[1]}</h1><p>${t[2]}</p><a class="btn red" href="${t[3]}">${t[4]}</a>`;
   if(ad)$('fwatch').addEventListener('click',()=>{playV(fv);fv.scrollIntoView({block:'center',behavior:'smooth'})});
   [...$('ftabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
@@ -442,7 +442,7 @@ showTab(0);
 
 /* ---------- Ads ---------- */
 const ADS=[
-  ['light-em-up','“Light ’Em Up”','Energy. He has it. It’s time to move.','0:34',true],
+  ['light-em-up','“He’s on Fire”','Energy. He has it. It’s time to move.','0:34',true],
   ['hope','“Hope”','Hope isn’t a construct. Miramar, it’s our time.','0:30',false]
 ];
 $('adgrid').innerHTML=ADS.map(a=>`<article class="panel adcard"><div class="vplay"><video src="ads/${a[0]}.mp4" poster="ads/${a[0]}.jpg" playsinline preload="none"></video><button class="pbtn" type="button" aria-label="Play ${esc(a[1])}"><i></i><span>Watch · ${a[3]}</span></button></div><div class="txt"><div class="eyebrow">Campaign ad${a[4]?'<span class="new">NEW</span>':''}</div><h3>${a[1]}</h3><p>${a[2]}</p></div></article>`).join('');
