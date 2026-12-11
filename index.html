@@ -121,27 +121,38 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
 
 <style>
 .gov{margin-top:16px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);background:var(--card)}
-.gov figure{margin:0;position:relative;min-height:100%;background:#0b2236}
-.gov figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;aspect-ratio:1/1}
-.gov figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;background:linear-gradient(transparent,rgba(0,20,40,.88));color:#fff;font:700 14px/1.3 "Red Hat Display",sans-serif}
+.gov>figure{margin:0;position:relative;min-height:100%;background:#0b2236}
+.gov>figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;aspect-ratio:1/1}
+.gov>figure figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 12px;background:linear-gradient(transparent,rgba(0,20,40,.88));color:#fff;font:700 14px/1.3 "Red Hat Display",sans-serif}
 .gtxt{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;justify-content:center}
 .gtxt h2{font:400 clamp(30px,5vw,44px)/1.08 Georgia,serif;margin:6px 0 14px}
 .gtxt h2 em{font-style:normal;color:var(--red)}
 .gtxt p{margin:0 0 12px;font-size:17px}
+.alsomet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 14px}
+.alsomet figure{margin:0;display:flex;align-items:center;gap:12px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.alsomet img{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:none}
+.alsomet figcaption{font-size:13px;color:var(--mute);line-height:1.3}
+.alsomet figcaption b{display:block;font-size:15px;color:var(--ink)}
+@media(max-width:420px){.alsomet{grid-template-columns:1fr}}
 .gpts{list-style:none;padding:0;margin:6px 0 18px;display:grid;gap:10px}
 .gpts li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
 .gpts svg{flex:none;width:26px;height:26px;margin-top:1px}
-@media(max-width:760px){.gov{grid-template-columns:1fr}.gov figure img{aspect-ratio:4/3.4}}
+@media(max-width:760px){.gov{grid-template-columns:1fr}.gov>figure img{aspect-ratio:4/3.4}}
 </style>
 <section class="panel gov" id="governor" aria-label="Noah and Florida's next governor">
   <figure><img src="img/donalds.jpg" alt="Noah Witherspoon with Byron Donalds"><figcaption id="govcap">Noah with Florida Governor-elect Byron Donalds</figcaption></figure>
   <div class="gtxt">
-    <div class="eyebrow">Ready on day one</div>
+    <div class="eyebrow">Connected in Tallahassee and Broward</div>
     <h2 id="govh">Noah has already met <em>Florida's next governor.</em></h2>
     <p id="govp">Byron Donalds becomes governor on January 5. Noah has met him, and he'll make sure Miramar's needs are heard in Tallahassee: drainage money, road funding, and help against the incinerator.</p>
+    <p>He's also met the state and county officials who decide where the money goes, and he's ready to <b>bring state and county dollars back home to Miramar.</b></p>
+    <div class="alsomet">
+      <figure><img src="img/cassel-sq.jpg" alt=""><figcaption><b>Hillary Cassel</b>State Representative</figcaption></figure>
+      <figure><img src="img/cervera-sq.jpg" alt=""><figcaption><b>Allen Cervera</b>Broward School Board</figcaption></figure>
+    </div>
     <p>But Noah answers to Miramar, not to a party.</p>
     <ul class="gpts">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>A strong voice for Miramar in Tallahassee</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg>Ready to bring state and county money home to Miramar</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5 10 9a2 2 0 0 1 2.6 0l1 .8a2 2 0 0 0 2.5 0L18 8.5"/><path d="M2 12l3-3 4 1 4-3 4 2 5 3"/><path d="m6 13 4 4a1.5 1.5 0 0 0 2-2"/><path d="m11 15 2 2a1.5 1.5 0 0 0 2-2l-2-2"/></svg>Works with Democrats, Republicans and independents</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.3 2.3 4.7-5"/></svg>Results for Miramar come first, every time</li>
     </ul>
