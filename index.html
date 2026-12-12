@@ -279,6 +279,7 @@ legend{font-weight:700;font-size:14px;margin-bottom:6px}
 #done pre{white-space:pre-wrap;font:14px/1.5 "Red Hat Display",sans-serif;margin:8px 0 10px}
 #done .b{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:760px){.join{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+.othl{display:block;width:100%;margin-top:8px;font-weight:600;font-size:14px}.othl input{display:block;width:100%;margin-top:6px}
 .pers{margin-top:14px;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.12);font-size:15px;line-height:1.45}
 </style>
 <section class="panel join" id="join">
@@ -297,6 +298,8 @@ legend{font-weight:700;font-size:14px;margin-bottom:6px}
       <label class="chk"><input type="checkbox" value="Neighborhood cleanups">Cleanups</label>
       <label class="chk"><input type="checkbox" value="Spread the word">Spread the word</label>
       <label class="chk"><input type="checkbox" value="Host an event">Host</label>
+      <label class="chk"><input type="checkbox" value="Other" id="othc">Other</label>
+      <label class="othl" id="othl" hidden>What else can you help with?<input id="oth" maxlength="200" placeholder="Tell me how you'd like to help"></label>
     </fieldset>
     <button class="btn red" type="submit">I'm in</button>
     <div id="done" role="status"></div>
@@ -586,11 +589,12 @@ let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{
 $('lb').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
 
 /* ---------- Get involved form ---------- */
+$('othc').addEventListener('change',e=>{$('othl').hidden=!e.target.checked;if(e.target.checked)$('oth').focus()});
 const f=$('f'),done=$('done');
 f.addEventListener('submit',e=>{e.preventDefault();
   const v=id=>$(id).value.trim();done.style.display='block';
   if(!v('fn')||(!v('em')&&!v('ph'))){done.textContent='Please add your first name and a phone or email.';return}
-  const helps=[...f.querySelectorAll('fieldset input:checked')].map(x=>x.value);
+  const helps=[...f.querySelectorAll('fieldset input[type=checkbox]:checked')].map(x=>x.value==='Other'&&v('oth')?'Other: '+v('oth'):x.value);
   const msg=`I want to get involved with Noah!\nName: ${v('fn')} ${v('ln')}\nPhone: ${v('ph')||'-'}\nEmail: ${v('em')||'-'}\nI can help with: ${helps.join(', ')||'Anything'}`;
   const body=encodeURIComponent(msg);
   done.innerHTML=`<b>Thanks, ${esc(v('fn'))}!</b> Send this to Noah:<pre>${esc(msg)}</pre><div class="b"><a class="btn blue" href="mailto:noahwitherspoon307@gmail.com?subject=Getting%20involved&body=${body}">Email it</a><button type="button" class="btn ghost" id="cp">Copy</button></div>`;
