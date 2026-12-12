@@ -279,13 +279,15 @@ legend{font-weight:700;font-size:14px;margin-bottom:6px}
 #done pre{white-space:pre-wrap;font:14px/1.5 "Red Hat Display",sans-serif;margin:8px 0 10px}
 #done .b{display:flex;flex-wrap:wrap;gap:8px}
 @media(max-width:760px){.join{grid-template-columns:1fr}.row{grid-template-columns:1fr}}
+.pers{margin-top:14px;padding:12px 14px;border-radius:8px;background:rgba(255,255,255,.12);font-size:15px;line-height:1.45}
 </style>
 <section class="panel join" id="join">
   <div class="jside">
     <div class="eyebrow" style="color:#ffd0d6">Get involved</div>
     <h2>Let's make Miramar better, together</h2>
     <p>Come to a community meetup, share an idea for your neighborhood, or help spread the word.</p>
-    <div class="ct"><span>Call or text <a href="tel:+15619577748">(561) 957-7748</a></span><a href="mailto:noahwitherspoon307@gmail.com">noahwitherspoon307@gmail.com</a></div>
+    <div class="ct"><span>Email me</span><a href="mailto:noahwitherspoon307@gmail.com">noahwitherspoon307@gmail.com</a></div>
+    <p class="pers"><b>I read every single email personally.</b> If you're a Miramar resident with an issue in your neighborhood, whether it's a pothole, flooding, a streetlight or anything else, email me and I'll get back to you.</p>
   </div>
   <form id="f" novalidate>
     <div class="row"><label>First name<input id="fn" autocomplete="given-name"></label><label>Last name<input id="ln" autocomplete="family-name"></label></div>
@@ -591,7 +593,7 @@ f.addEventListener('submit',e=>{e.preventDefault();
   const helps=[...f.querySelectorAll('fieldset input:checked')].map(x=>x.value);
   const msg=`I want to get involved with Noah!\nName: ${v('fn')} ${v('ln')}\nPhone: ${v('ph')||'-'}\nEmail: ${v('em')||'-'}\nI can help with: ${helps.join(', ')||'Anything'}`;
   const body=encodeURIComponent(msg);
-  done.innerHTML=`<b>Thanks, ${esc(v('fn'))}!</b> Send this to Noah:<pre>${esc(msg)}</pre><div class="b"><a class="btn blue" href="sms:+15619577748?&body=${body}">Text it</a><a class="btn blue" href="mailto:noahwitherspoon307@gmail.com?subject=Volunteer&body=${body}">Email it</a><button type="button" class="btn ghost" id="cp">Copy</button></div>`;
+  done.innerHTML=`<b>Thanks, ${esc(v('fn'))}!</b> Send this to Noah:<pre>${esc(msg)}</pre><div class="b"><a class="btn blue" href="mailto:noahwitherspoon307@gmail.com?subject=Getting%20involved&body=${body}">Email it</a><button type="button" class="btn ghost" id="cp">Copy</button></div>`;
   $('cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(msg);ev.target.textContent='Copied'}catch(err){ev.target.textContent='Select the text'}});
 });
 
