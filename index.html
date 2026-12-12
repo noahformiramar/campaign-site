@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noah Witherspoon for Miramar City Commission</title>
-<meta name="claude:search" content="Campaign website for Noah Witherspoon, candidate for Miramar City Commission in the March 9, 2027 election. Visitors read his promises, explore an interactive Map of Possibilities of Miramar that zooms into each area's local issue, browse his media and a photo gallery, check voting deadlines and sign up to volunteer. Styled like a 2008 presidential campaign website with a glossy blue header, white nav bar, red action buttons and rounded panels.">
+<title>Noah Witherspoon for Miramar</title>
+<meta name="claude:search" content="Personal website of Noah Witherspoon, a Miramar, Florida community leader and journalist. Visitors read what he is working on for the city, explore an interactive Map of Possibilities of local issues, browse his media work and photos, and sign up to get involved. Styled like a 2008-era glossy blue website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: hopeful '08-campaign earnest, short sentences, phone-first and uncluttered
-   IDEA: the 2008 campaign website: glossy blue masthead, white nav bar, red action buttons, rounded glass panels
+/* VOICE: hopeful '08-era earnest, short sentences, phone-first and uncluttered
+   IDEA: a 2008-era website: glossy blue masthead, white nav bar, red action buttons, rounded glass panels
    PICTURE: the Map of Possibilities, Miramar's real long thin shape between Pembroke Rd and the county line
    COLOUR and TYPE: Noah's brand blues, white, flag red; Red Hat Display for UI, Georgia for quotes and headlines
    LAYOUT: one clean column on phones; home, media and gallery as separate tabs; widens to two columns on desktop */
@@ -74,14 +74,14 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
 </style>
 <header class="mast" id="top">
   <div class="wrap">
-    <a href="#home"><img src="logo.png" alt="Noah for Miramar Commissioner"></a>
-    <div class="quote">“If you put me in the game, I won’t let you down.”<small>Noah Witherspoon</small></div>
+    <a href="#home"><img src="logo.png" alt="Noah for Miramar"></a>
+    <div class="quote">“Miramar is home. Let’s make it even better.”<small>Noah Witherspoon</small></div>
   </div>
 </header>
 <nav aria-label="Main">
   <div class="wrap">
-    <div class="links" id="links"><a href="#home">Home</a><a href="#map">Map</a><a href="#media">Media</a><a href="#ads">Ads</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#vote">Vote</a></div>
-    <a class="btn red" href="#join">Volunteer</a>
+    <div class="links" id="links"><a href="#home">Home</a><a href="#map">Map</a><a href="#media">Media</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#about">About</a></div>
+    <a class="btn red" href="#join">Get involved</a>
   </div>
 </nav>
 
@@ -111,10 +111,10 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
 .btn.watch::before{content:"";margin-right:10px;border-left:11px solid var(--red);border-top:7px solid transparent;border-bottom:7px solid transparent}
 .adlinks{margin-top:14px;font-size:14px}.adlinks a{color:#cfe2f3;font-weight:700}
 </style>
-<section class="panel feature" id="plan" aria-label="Noah's plan">
+<section class="panel feature" id="plan" aria-label="What Noah is working on">
   <div class="fbody">
     <div id="fcopy"></div>
-    <div class="fart" id="fart"><img src="change.png" alt="It's time for change in Miramar" id="fimg"><div class="vplay" id="fvid" hidden><video src="ads/light-em-up.mp4" poster="ads/light-em-up.jpg" playsinline preload="none" aria-label="He's on Fire campaign ad"></video><button class="pbtn" type="button" aria-label="Play the He's on Fire ad"><i></i><span>Watch · 0:34</span></button></div></div>
+    <div class="fart" id="fart"><img src="change.png" alt="It's time for change in Miramar" id="fimg"></div>
   </div>
   <div class="ftabs" role="tablist" id="ftabs"></div>
 </section>
@@ -156,7 +156,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
       <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.3 2.3 4.7-5"/></svg>Works with Democrats, Republicans and independents</li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="var(--navy)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.3 2.3 4.7-5"/></svg>Results for Miramar come first, every time</li>
     </ul>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn blue" href="#gallery">See the photos</a><a class="btn ghost" href="#join">Join the team</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn blue" href="#gallery">See the photos</a><a class="btn ghost" href="#join">Get involved</a></div>
   </div>
 </section>
 <script>{if(new Date()>=new Date(2027,0,5)){document.getElementById('govcap').textContent='Noah with Florida Governor Byron Donalds';document.getElementById('govh').innerHTML='Noah has already met <em>Florida\'s governor.</em>';document.getElementById('govp').textContent="Noah has met Governor Byron Donalds, and he'll make sure Miramar's needs are heard in Tallahassee: drainage money, road funding, and help against the incinerator."}}</script>
@@ -167,11 +167,11 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
 .act svg{width:30px;height:30px}
 @media(max-width:700px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}.act{min-height:100px}}
 </style>
-<section aria-label="Ways to help">
+<section aria-label="Quick links">
   <div class="acts">
-    <a class="act" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg>Knock doors</a>
-    <a class="act" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.4v3a2 2 0 0 1-2.2 2A19.5 19.5 0 0 1 2.6 5.2 2 2 0 0 1 4.6 3h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.6 10.6a16 16 0 0 0 4.8 4.8l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"/></svg>Make calls</a>
-    <a class="act" href="#vote"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9.2 15 2 2 3.8-3.8"/></svg>Plan your vote</a>
+    <a class="act" href="#join"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></svg>Get involved</a>
+    <a class="act" href="#map"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Explore the map</a>
+    <a class="act" href="#media"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>Read Noah’s work</a>
     <a class="act" href="#gallery"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="m21 15-4.5-4.5L6 20"/></svg>See photos</a>
   </div>
 </section>
@@ -210,9 +210,9 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
 <section class="panel pad mt" id="map">
   <div class="top">
     <div><div class="eyebrow">Interactive map of Miramar</div><h2>Map of Possibilities</h2></div>
-    <div class="count" id="count"></div>
+    
   </div>
-  <p class="intro">Miramar is a long, narrow city, stretching 14 miles from the Everglades to US 441. Every part of it has something we can fix. Tap an area to zoom in and see the issue there and Noah's plan for it.</p>
+  <p class="intro">Miramar is a long, narrow city, stretching 14 miles from the Everglades to US 441. Every part of it has something we can fix. Tap an area to zoom in and see the issue there and what Noah is pushing for.</p>
   <div class="mapbox" id="mapbox">
     <svg id="msvg" viewBox="-10 80 1420 345" role="img" aria-label="Map of Miramar, a long thin city between Pembroke Road and the Miami-Dade county line, split into West, Central and East">
       <rect x="-200" y="0" width="1800" height="500" fill="none"/>
@@ -240,23 +240,24 @@ nav .btn{min-height:40px;padding:0 16px;font-size:13px;flex:none}
   <section class="panel pad" id="about">
     <div class="eyebrow">Meet Noah</div>
     <h2>Hi, I'm your neighbor</h2>
-    <p style="margin-top:12px">I've been a journalist since 16 and wrote for USA Today and the Sun-Sentinel. But when I moved to Miramar, my focus changed. Let's win together.</p>
+    <p style="margin-top:12px">I moved to Miramar a year ago, and I fell in love with this city: the people, the parks, and neighborhoods that run all the way from the Everglades to 441. I've been a journalist since 16 and wrote for USA Today and the Sun-Sentinel, but Miramar changed my focus. Now I want to help make a real change here.</p>
     <ul class="creds">
       <li>Journalist since 16, published in USA Today and the Sun-Sentinel</li>
       <li>Five-time guest on South Florida radio</li>
-      <li>Campaign consultant who has knocked doors across Broward</li>
+      <li>Has knocked doors and organized across Broward</li>
     </ul>
     <a class="btn blue mt" href="#media">Read Noah's work</a>
   </section>
-  <section class="panel pad" id="vote">
-    <div class="eyebrow">Make a plan</div>
-    <h2>Vote March 9</h2>
-    <ul class="dates">
-      <li><time>Feb 8</time><div><b>Register to vote</b><span>Deadline Monday, Feb 8, 2027</span></div></li>
-      <li><time>Feb 25</time><div><b>Request a mail ballot</b><span>By 5 p.m. Thursday, Feb 25, 2027</span></div></li>
-      <li><time>Mar 9</time><div><b>Election Day</b><span>Tuesday, at your assigned polling place</span></div></li>
+  <section class="panel pad" id="why">
+    <div class="eyebrow">Why Miramar</div>
+    <h2>One year here, and it's home</h2>
+    <ul class="creds">
+      <li>A year in Miramar, and every part of the city already feels like home</li>
+      <li>Showing up at community meetings in neighborhoods across the city</li>
+      <li>Building ties with state and county leaders to bring dollars back to Miramar</li>
+      <li>Focused on clean air, safe roads and drainage that works</li>
     </ul>
-    <div style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn blue" href="https://www.browardvotes.gov/" target="_blank" rel="noopener">BrowardVotes.gov</a><a class="btn ghost" href="#events">See the calendar</a></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><a class="btn blue" href="#map">Explore the map</a><a class="btn ghost" href="#join">Get involved</a></div>
   </section>
 </div>
 
@@ -282,17 +283,17 @@ legend{font-weight:700;font-size:14px;margin-bottom:6px}
 <section class="panel join" id="join">
   <div class="jside">
     <div class="eyebrow" style="color:#ffd0d6">Get involved</div>
-    <h2>Let's win together</h2>
-    <p>Knock doors, make calls, or put a sign in your yard.</p>
+    <h2>Let's make Miramar better, together</h2>
+    <p>Come to a community meetup, share an idea for your neighborhood, or help spread the word.</p>
     <div class="ct"><span>Call or text <a href="tel:+15619577748">(561) 957-7748</a></span><a href="mailto:noahwitherspoon307@gmail.com">noahwitherspoon307@gmail.com</a></div>
   </div>
   <form id="f" novalidate>
     <div class="row"><label>First name<input id="fn" autocomplete="given-name"></label><label>Last name<input id="ln" autocomplete="family-name"></label></div>
     <div class="row"><label>Phone<input id="ph" type="tel" inputmode="tel" autocomplete="tel"></label><label>Email<input id="em" type="email" inputmode="email" autocomplete="email"></label></div>
     <fieldset><legend>I can help with</legend>
-      <label class="chk"><input type="checkbox" value="Phone bank">Calls</label>
-      <label class="chk"><input type="checkbox" value="Door knocking">Doors</label>
-      <label class="chk"><input type="checkbox" value="Yard sign">Yard sign</label>
+      <label class="chk"><input type="checkbox" value="Community meetups">Meetups</label>
+      <label class="chk"><input type="checkbox" value="Neighborhood cleanups">Cleanups</label>
+      <label class="chk"><input type="checkbox" value="Spread the word">Spread the word</label>
       <label class="chk"><input type="checkbox" value="Host an event">Host</label>
     </fieldset>
     <button class="btn red" type="submit">I'm in</button>
@@ -386,41 +387,24 @@ legend{font-weight:700;font-size:14px;margin-bottom:6px}
 <main class="wrap" id="view-events" hidden>
   <section class="panel vhead">
     <div class="eyebrow">Events</div>
-    <h1>Campaign calendar</h1>
-    <p>Key election dates and where to meet Noah. Tap a highlighted day to see what's happening.</p>
+    <h1>Community calendar</h1>
+    <p>Where to meet Noah around Miramar. Tap a highlighted day to see what's happening.</p>
   </section>
   <section class="panel cal" aria-label="Calendar">
     <div class="calhead"><h2 id="calm"></h2><div class="calnav"><button type="button" id="calp" aria-label="Previous month">‹</button><button type="button" id="caln" aria-label="Next month">›</button></div></div>
     <div class="dow"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
     <div class="days" id="days"></div>
-    <div class="legend"><span><i style="background:#c8283c"></i>Election dates</span><span><i style="background:#03507d"></i>Campaign events</span></div>
+    <div class="legend"><span><i style="background:#03507d"></i>Community events</span></div>
   </section>
   <div class="sub" id="evhead">Coming up</div>
   <div class="evlist" id="evlist"></div>
 </main>
 
-<style>
-.adgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:16px}
-.adcard{overflow:hidden}
-.adcard .vplay{border-radius:0;box-shadow:none}
-.adcard .txt{padding:16px 18px 20px}
-.adcard h3{font:400 30px/1 Georgia,serif;text-transform:uppercase;margin:6px 0 8px}
-.adcard p{color:var(--mute);margin:0}
-.new{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
-</style>
-<main class="wrap" id="view-ads" hidden>
-  <section class="panel vhead">
-    <div class="eyebrow">Video</div>
-    <h1>Watch the newest ads</h1>
-    <p>Our latest campaign ads, newest first. Share them with a neighbor.</p>
-  </section>
-  <div class="adgrid" id="adgrid"></div>
-</main>
 
 <main class="wrap" id="view-gallery" hidden>
   <section class="panel vhead">
     <div class="eyebrow">Gallery</div>
-    <h1>On the trail with Noah</h1>
+    <h1>Out in the community</h1>
     <p>Events and the people of South Florida. Tap any photo to see it full size.</p>
   </section>
   <div class="sub">Photos</div>
@@ -439,7 +423,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justif
 footer img{height:52px;width:auto}
 .paid{background:#fff;color:#111;padding:6px 12px}
 </style>
-<footer><div class="wrap"><img src="logo.png" alt="Noah for Miramar Commissioner"><div class="paid">Paid for by Noah for Miramar Campaign Committee</div></div></footer>
+<footer><div class="wrap"><img src="logo.png" alt="Noah for Miramar"></div></footer>
 
 <script>
 {
@@ -447,7 +431,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- Views (tabs) ---------- */
-const views={media:'view-media',ads:'view-ads',gallery:'view-gallery',events:'view-events'};
+const views={media:'view-media',gallery:'view-gallery',events:'view-events'};
 const route=()=>{
   const h=location.hash.slice(1);
   const v=views[h]?h:'home';
@@ -463,37 +447,17 @@ addEventListener('hashchange',route);
 
 /* ---------- Feature tabs ---------- */
 const tabs=[
-  ['“He’s on Fire” Ad'],
-  ['Clean air','I will <b>ban</b> the harmful trash incinerator.','Miramar families shouldn’t breathe Miami-Dade’s trash smoke. I’ll keep fighting any incinerator near our homes.','#map','See the map'],
-  ['East Miramar roads','I will <b>repair</b> our roads in East Miramar.','East Miramar has waited long enough. Potholes and flooded streets get fixed, not pushed to next year.','#map','See the map'],
-  ['Infrastructure','I will <b>restore</b> our aging infrastructure.','Drainage, water lines, sidewalks and lighting: the basics that keep a city running and families safe.','#map','See the map'],
-  ['Get to work','It’s time to <b>get to work.</b>','If you put me in the game, I won’t let you down. Join the team and let’s bring change to Miramar.','#join','Join the team']
+  ['Clean air','Keep the trash incinerator <b>out</b> of Miramar.','Miramar families shouldn’t breathe Miami-Dade’s trash smoke. I’ll keep fighting any incinerator near our homes.','#map','See the map'],
+  ['East Miramar roads','<b>Fix</b> the roads in East Miramar.','East Miramar has waited long enough. Potholes and flooded streets should get fixed, not pushed to next year.','#map','See the map'],
+  ['Infrastructure','<b>Restore</b> our aging infrastructure.','Drainage, water lines, sidewalks and lighting: the basics that keep a city running and families safe.','#map','See the map'],
+  ['Bring dollars home','Bring <b>state and county dollars</b> home.','I’ve met the state and county leaders who decide where the money goes. Let’s make sure more of it comes back to Miramar.','#join','Get involved']
 ];
 $('ftabs').innerHTML=tabs.map(t=>`<button role="tab" type="button">${t[0]}</button>`).join('');
-const fv=$('fvid'),fvv=fv.querySelector('video');
-const playV=w=>{const v=w.querySelector('video');w.classList.add('on');v.controls=true;v.play().catch(()=>{})};
-document.addEventListener('click',e=>{const b=e.target.closest('.pbtn');if(b)playV(b.parentElement)});
-const showTab=i=>{const t=tabs[i],ad=i===0;
-  fvv.pause();fv.hidden=!ad;$('fimg').hidden=ad;$('fart').classList.toggle('vid',ad);
-  $('fcopy').innerHTML=ad?`<div class="eyebrow" style="color:#ffb3bd">New ad</div><h1 class="ad">“He’s on Fire”</h1><p>Energy. He has it. It’s time to move.</p><button class="btn watch" type="button" id="fwatch">Watch the video</button><div class="adlinks"><a href="#ads">See all ads →</a></div>`
-    :`<div class="eyebrow" style="color:#ffb3bd">My promise</div><h1>${t[1]}</h1><p>${t[2]}</p><a class="btn red" href="${t[3]}">${t[4]}</a>`;
-  if(ad)$('fwatch').addEventListener('click',()=>{playV(fv);fv.scrollIntoView({block:'center',behavior:'smooth'})});
+const showTab=i=>{const t=tabs[i];
+  $('fcopy').innerHTML=`<div class="eyebrow" style="color:#ffb3bd">What I’m fighting for</div><h1>${t[1]}</h1><p>${t[2]}</p><a class="btn red" href="${t[3]}">${t[4]}</a>`;
   [...$('ftabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))};
 [...$('ftabs').children].forEach((b,i)=>b.addEventListener('click',()=>showTab(i)));
 showTab(0);
-
-/* ---------- Ads ---------- */
-const ADS=[
-  ['every-dollar','“Every Dollar”','Where does the money go? An independent audit, and every dollar put to work for Miramar.','0:43',true],
-  ['light-em-up','“He’s on Fire”','Energy. He has it. It’s time to move.','0:34',false],
-  ['hope','“Hope”','Hope isn’t a construct. Miramar, it’s our time.','0:30',false]
-];
-$('adgrid').innerHTML=ADS.map(a=>`<article class="panel adcard"><div class="vplay"><video src="ads/${a[0]}.mp4" poster="ads/${a[0]}.jpg" playsinline preload="none"></video><button class="pbtn" type="button" aria-label="Play ${esc(a[1])}"><i></i><span>Watch · ${a[3]}</span></button></div><div class="txt"><div class="eyebrow">Campaign ad${a[4]?'<span class="new">NEW</span>':''}</div><h3>${a[1]}</h3><p>${a[2]}</p></div></article>`).join('');
-
-/* ---------- Countdown ---------- */
-const today=new Date();today.setHours(0,0,0,0);
-const days=Math.round((new Date(2027,2,9)-today)/864e5);
-$('count').innerHTML=days>0?`<b>${days}</b> days to Election Day`:days===0?'<b>Today</b> is Election Day':'';
 
 /* ---------- Map of Possibilities ----------
    Outline traced from the City of Miramar polling-precinct map. 100 units ~ 1 mile.
@@ -513,17 +477,17 @@ const zones=[
    where:'Everglades edge to I-75',
    issue:'Keep the incinerator out',
    text:'Miami-Dade has been looking for a new trash incinerator since its Doral plant burned in 2023. One proposed site at the old Opa-locka West Airport sat just south of West Miramar. That site was dropped after residents fought back, but the county’s newest option is still a couple of miles from our city.',
-   fix:'Noah will fight any incinerator near Miramar homes and stand with West Miramar families for clean air.'},
+   fix:'Noah is fighting any incinerator near Miramar homes and standing with West Miramar families for clean air.'},
   {id:'central',name:'Central Miramar',short:'Central',color:'#4a8ec4',a:549,b:1150,box:[500,72,700,320],lx:850,ly:180,
    where:'I-75 to University Dr',
    issue:'Traffic and smart growth',
    text:'Central Miramar is home to Town Center and City Hall, and it is where the city keeps growing. Pembroke Road and Miramar Parkway carry heavy daily traffic, and the city plans to widen and extend them out to US 27 over the next several years.',
-   fix:'Noah will push for safer, faster commutes and road projects finished on time and on budget.'},
+   fix:'Noah is pushing for safer, faster commutes and road projects finished on time and on budget.'},
   {id:'east',name:'East Miramar',short:'East',color:'#f0a830',a:1150,b:1400,box:[1090,62,330,240],lx:1275,ly:180,
    where:'University Dr to US 441, including Historic Miramar',
    issue:'Fix flooding, roads and old pipes',
    text:'East Miramar is the city’s oldest area. Historic Miramar has dealt with flooded streets like Coral Boulevard, and the city is still upgrading its drainage, fire hydrants and water lines.',
-   fix:'Noah will repair East Miramar’s roads and restore its aging infrastructure.'}
+   fix:'Noah is pushing to get East Miramar’s roads repaired and its aging infrastructure restored.'}
 ];
 $('zones').innerHTML=zones.map(z=>`<g class="zone" data-z="${z.id}"><path d="${d(piece(z.a,z.b))}" fill="${z.color}" fill-opacity=".75"/></g>`).join('');
 $('zbtns').innerHTML=zones.map(z=>`<button type="button" data-z="${z.id}" aria-pressed="false"><i style="background:${z.color}"></i>${z.name}</button>`).join('');
@@ -599,7 +563,7 @@ const photos=[
   ['p07','Kings Point welcomes Noah'],
   ['p05','At a holiday party'],
   ['p02','At a South Florida dinner event'],
-  ['p09','At a campaign event'],
+  ['p09','At a community event'],
   ['p03','At a holiday gathering']
 ];
 $('grid').innerHTML=photos.map(([f,c],i)=>`<button class="ph" type="button" data-list="photos" data-i="${i}"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"><span>${esc(c)}</span></button>`).join('');
@@ -619,24 +583,22 @@ addEventListener('keydown',e=>{if($('lb').hidden)return;if(e.key==='Escape')clos
 let tx=null;$('lb').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 $('lb').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)step(dx<0?1:-1);tx=null});
 
-/* ---------- Volunteer form ---------- */
+/* ---------- Get involved form ---------- */
 const f=$('f'),done=$('done');
 f.addEventListener('submit',e=>{e.preventDefault();
   const v=id=>$(id).value.trim();done.style.display='block';
   if(!v('fn')||(!v('em')&&!v('ph'))){done.textContent='Please add your first name and a phone or email.';return}
   const helps=[...f.querySelectorAll('fieldset input:checked')].map(x=>x.value);
-  const msg=`I want to volunteer for Noah!\nName: ${v('fn')} ${v('ln')}\nPhone: ${v('ph')||'-'}\nEmail: ${v('em')||'-'}\nI can help with: ${helps.join(', ')||'Anything'}`;
+  const msg=`I want to get involved with Noah!\nName: ${v('fn')} ${v('ln')}\nPhone: ${v('ph')||'-'}\nEmail: ${v('em')||'-'}\nI can help with: ${helps.join(', ')||'Anything'}`;
   const body=encodeURIComponent(msg);
-  done.innerHTML=`<b>Thanks, ${esc(v('fn'))}!</b> Send this to the campaign:<pre>${esc(msg)}</pre><div class="b"><a class="btn blue" href="sms:+15619577748?&body=${body}">Text it</a><a class="btn blue" href="mailto:noahwitherspoon307@gmail.com?subject=Volunteer&body=${body}">Email it</a><button type="button" class="btn ghost" id="cp">Copy</button></div>`;
+  done.innerHTML=`<b>Thanks, ${esc(v('fn'))}!</b> Send this to Noah:<pre>${esc(msg)}</pre><div class="b"><a class="btn blue" href="sms:+15619577748?&body=${body}">Text it</a><a class="btn blue" href="mailto:noahwitherspoon307@gmail.com?subject=Volunteer&body=${body}">Email it</a><button type="button" class="btn ghost" id="cp">Copy</button></div>`;
   $('cp').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(msg);ev.target.textContent='Copied'}catch(err){ev.target.textContent='Select the text'}});
 });
 
 /* ---------- Events calendar ----------
    To add an event, add a line to EVENTS: date (YYYY-MM-DD), type ('vote' or 'campaign'), title, time, place, text, url. */
 const EVENTS=[
-  {date:'2027-02-08',type:'vote',title:'Voter registration deadline',time:'All day',place:'Broward County',text:'Last day to register to vote in the March 9 Miramar election.',url:'https://www.browardvotes.gov/'},
-  {date:'2027-02-25',type:'vote',title:'Last day to request a mail ballot',time:'By 5:00 p.m.',place:'Broward Supervisor of Elections',text:'Request your vote-by-mail ballot so it can be mailed to you.',url:'https://www.browardvotes.gov/'},
-  {date:'2027-03-09',type:'vote',title:'Election Day',time:'Tuesday',place:'Your assigned polling place',text:'Vote for Noah Witherspoon for Miramar City Commission.',url:'https://www.browardvotes.gov/'}
+  /* add community events here */
 ];
 const TC={vote:'#c8283c',campaign:'#03507d'};
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -653,7 +615,7 @@ const renderList=()=>{
     $('evlist').innerHTML=list.length?list.map(evCard).join(''):'<div class="empty"><b>Nothing scheduled</b>No events on this day yet.</div>';return}
   $('evhead').textContent='Coming up';
   const up=EVENTS.filter(e=>e.date>=tkey).sort((a,b)=>a.date<b.date?-1:1);
-  $('evlist').innerHTML=(up.length?up.map(evCard).join(''):'')+(up.some(e=>e.type==='campaign')?'':'<div class="empty"><b>Campaign events coming soon</b>Meet-and-greets, canvasses and community meetings will be posted here.</div>');
+  $('evlist').innerHTML=(up.length?up.map(evCard).join(''):'')+(up.some(e=>e.type==='campaign')?'':'<div class="empty"><b>Community events coming soon</b>Meet-and-greets and community meetings will be posted here.</div>');
 };
 const renderCal=()=>{
   $('calm').textContent=`${MON[cm.getMonth()]} ${cm.getFullYear()}`;
