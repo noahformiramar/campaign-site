@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank You, Miramar | Noah Witherspoon</title>
+<meta name="claude:search" content="A thank-you page from Noah Witherspoon to the people of Miramar, Florida. Visitors see his photo under a blue banner and sign up for updates with their name, email, phone and ZIP code. Styled like a campaign landing page with a navy footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;500;700;900&family=Lora:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#03507d;--deep:#022f4c;--night:#0b1622;--red:#c8283c;--paper:#f3eeea;--ink:#10202e;--line:#d9d2cc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 "Red Hat Display",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:inherit}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,40px);max-width:1240px;margin:0 auto}
+header img{height:clamp(56px,12vw,78px);width:auto;display:block}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 clamp(20px,5vw,44px);border-radius:8px;background:var(--red);color:#fff;text-decoration:none;font:700 clamp(17px,4vw,22px)/1 Lora,Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
+.cta:focus-visible,button:focus-visible{outline:3px solid #8cc0ea;outline-offset:3px}
+</style>
+<header>
+  <a href="./"><img src="img/logo-navy.png" alt="Noah for Miramar"></a>
+  <a class="cta" href="./#involved">Volunteer</a>
+</header>
+
+<style>
+.hero{position:relative;height:clamp(380px,62vw,580px);background:url(img/thanks-hero.jpg) center 30%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(3,80,125,.55) 80%,var(--navy))}
+.band{background:var(--navy);padding:0 clamp(16px,4vw,40px) clamp(56px,10vw,110px)}
+.card{position:relative;z-index:1;max-width:760px;margin:clamp(-110px,-12vw,-48px) auto 0;background:var(--paper);border-radius:14px;padding:clamp(28px,6vw,48px) clamp(22px,6vw,48px);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+h1{font:700 clamp(38px,9vw,58px)/1.05 Lora,Georgia,serif;margin:0 0 18px;color:#0b1622}
+h2{font:700 clamp(26px,6vw,34px)/1.15 Lora,Georgia,serif;margin:0 0 8px;color:#0b1622}
+.lede{margin:0 0 22px;font-size:17px;color:#33424f}
+form{display:grid;gap:14px}
+input[type=text],input[type=email],input[type=tel]{width:100%;height:62px;border:1px solid var(--line);border-radius:10px;padding:0 20px;font:17px "Red Hat Display",sans-serif;background:#fff;color:var(--ink)}
+input:focus{outline:3px solid #8cc0ea;outline-offset:1px;border-color:var(--navy)}
+.ok{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:14px;line-height:1.45;color:#3b4853;margin:4px 0 6px}
+.ok input{width:26px;height:26px;margin:0;accent-color:var(--navy)}
+button.join{min-height:66px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:700 clamp(20px,5vw,26px)/1 "Red Hat Display",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+button.join:hover{background:var(--deep)}
+.err{color:var(--red);font-weight:700;font-size:14px;min-height:1em;margin:0}
+#done{display:none}
+#done pre{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font:15px/1.5 "Red Hat Display",sans-serif}
+#done .row{display:flex;gap:10px;flex-wrap:wrap}
+#done .row a,#done .row button{flex:1;min-height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+#done .row a{background:var(--navy);color:#fff}
+#done .row button{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.addr{font-size:14px;color:#3b4853;margin:10px 0 0}
+</style>
+<div class="hero" role="img" aria-label="Noah Witherspoon speaking to Miramar residents"></div>
+<section class="band">
+  <div class="card">
+    <h1>Thank You,<br>Miramar!</h1>
+    <h2>Stay Updated</h2>
+    <p class="lede">Every door you opened, every neighbor you told, every vote you cast. Thank you. The work is just getting started, and I want you with me.</p>
+    <form id="f" novalidate>
+      <input type="text" id="fn" name="fn" placeholder="First Name*" autocomplete="given-name" aria-label="First name" required>
+      <input type="email" id="em" name="em" placeholder="Email Address*" autocomplete="email" aria-label="Email address" required>
+      <input type="tel" id="ph" name="ph" placeholder="Mobile Number" autocomplete="tel" aria-label="Mobile number">
+      <input type="text" id="zip" name="zip" placeholder="Zip Code" inputmode="numeric" autocomplete="postal-code" maxlength="5" aria-label="ZIP code">
+      <label class="ok"><input type="checkbox" id="opt"><span>If you share your mobile number and check this box, you agree that Noah Witherspoon may text or call you with updates. Reply STOP to end. Message and data rates may apply.</span></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="join" type="submit">Join the Team</button>
+    </form>
+    <div id="done" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--night);color:#fff;padding:clamp(48px,9vw,80px) clamp(16px,4vw,40px) 56px;text-align:center}
+footer img{width:min(300px,70vw);height:auto;display:block;margin:0 auto 34px}
+.disc{max-width:760px;margin:0 auto 26px;border:1.5px solid #fff;padding:16px 18px;font-size:clamp(15px,3.8vw,18px);line-height:1.55}
+.mail{font-size:16px}
+.mail a{text-decoration:underline}
+</style>
+<footer>
+  <img src="img/logo-white.png" alt="Noah for Miramar">
+  <div class="disc">Political advertisement paid for and approved by Noah Witherspoon, nonpartisan, for Miramar City Commission.</div>
+  <p class="mail">I read every single email personally: <a href="mailto:noahwitherspoon307@gmail.com">noahwitherspoon307@gmail.com</a></p>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const v = id => $(id).value.trim();
+const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  if(!v('fn')) { $('err').textContent = 'Please add your first name.'; $('fn').focus(); return; }
+  if(!/^\S+@\S+\.\S+$/.test(v('em'))) { $('err').textContent = 'Please add a valid email address.'; $('em').focus(); return; }
+  $('err').textContent = '';
+  const msg = `Name: ${v('fn')}\nEmail: ${v('em')}` + (v('ph') ? `\nMobile: ${v('ph')}` : '') + (v('zip') ? `\nZIP: ${v('zip')}` : '') +
+              (v('ph') ? `\nOK to text/call: ${$('opt').checked ? 'Yes' : 'No'}` : '') + `\n\nSign me up for updates!`;
+  const body = encodeURIComponent(msg);
+  $('done').innerHTML = `<h2>Thanks, ${esc(v('fn'))}!</h2><p class="lede">One more tap: send this to Noah and you're on the team.</p><pre>${esc(msg)}</pre>
+    <div class="row"><a href="mailto:noahwitherspoon307@gmail.com?subject=Stay%20updated&body=${body}">Email it</a><button type="button" id="cp">Copy</button></div>
+    <p class="addr">Or send it to noahwitherspoon307@gmail.com</p>`;
+  $('f').style.display = 'none'; $('done').style.display = 'block';
+  $('cp').addEventListener('click', async () => { try { await navigator.clipboard.writeText(msg); $('cp').textContent = 'Copied'; } catch(err) { $('cp').textContent = 'Copy failed'; } });
+});
+}
+</script>
+</body>
+</html>
